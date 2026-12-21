@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Liana Bio</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://use.typekit.net/pxz7stv.css">
+    <style>
+        /* === Nav (same as project1.html) === */
+        @font-face {
+            font-family: "ABC Areal Semi Mono";
+            src: url("ABC Areal Semi Mono/WOFF2/ABCArealSemiMono-Regular.woff2") format("woff2");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --nav-h: 58px;
+            --marquee-h: 52px;
+        }
+
+        /* Header = text carousel + nav, sticking to the top as one piece (same as the index) */
+        .site-header {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: var(--nav-h);
+            padding: 0 40px;
+            box-sizing: border-box;
+            font-size: 13px;
+            font-size: 15px;
+            /* White background so the nav stays readable over the page while scrolling (same as the index) */
+            background: #ffffff;
+        }
+
+        nav .logo a {
+            font-family: "manufacturing-consent", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+
+            /* Same logo font as the index */
+            font-family: "owners-wide", sans-serif;
+            font-weight: 700;
+            font-style: normal;
+            text-transform: uppercase;
+            font-size: 36px;
+            font-size: 46px;
+            /*font-size: 46px;*/
+        }
+
+        /* Dark text: this page is white, with no video behind the nav */
+        nav a {
+            color: #000000;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            /* Override the page's 23px list size */
+            font-size: 15px;
+            font-family: "ABC Areal Semi Mono", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --nav-h: 46px;
+                --marquee-h: 36px;
+            }
+
+            nav {
+                padding: 0 16px;
+            }
+
+            nav ul {
+                gap: 24px;
+            }
+        }
+
+
+        body {
+            /*font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;*/
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 16px;
+            /*line-height: 1.5;*/
+            color: #000000;
+            /*color: #fff;*/
+            background-color: #000;
+            background-color:#ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .main_content {
+            margin: 40px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 24px;
+            /*padding: 40px 48px;*/
+            box-sizing: border-box;
+        }
+
+        /* Left column: .bio on top, .flex2 stacked below it */
+        .left {
+            flex: 1;
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        /* .clients and .contact side by side */
+        .flex2 {
+            display: flex;
+            align-items: flex-start;
+            gap: 48px;
+            gap: 600px;
+            padding-bottom: 20px;
+        }
+
+        .flex2 .clients {
+            flex: 0 1 auto;
+            margin-left: 0;
+        }
+
+        img {
+            flex: 0 0 auto;
+            display: block;
+            margin: 0 auto;
+            align-self: flex-start;
+        }
+
+        .bio {
+            font-size: 15px;
+            font-family: "ABC Areal Semi Mono", sans-serif;
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            line-height: 1.5;
+            width: 75%;
+            text-align: justify;
+        }
+
+        .clients {
+            flex: 1;
+            max-width: 250px;
+            margin-left: auto;
+            align-self: flex-start;
+            
+        }
+
+        .clients,
+        .clients ul,
+        .clients li {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+         ul {
+            text-transform: uppercase;
+        }
+        li {
+            font-family: "ABC Areal Semi Mono", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            text-transform: uppercase;
+        }
+
+        .contact,
+        .contact ul,
+        .contact li {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .contact {
+            flex: 1;
+            max-width: 250px;
+            /*margin-left: auto;*/
+            align-self: flex-start;
+            padding-bottom: 20px;
+        }
+
+        .contact a,
+        .contact a:visited,
+        .contact a:hover,
+        .contact a:active,
+        .contact a:focus,
+        .clients a,
+        .clients a:visited,
+        .clients a:hover,
+        .clients a:active,
+        .clients a:focus {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            font-size: 23px;
+        }
+        /* === Bio | Clients | Contact side by side === */
+        .info-row {
+            width: 100%;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 80px;
+        }
+
+        /* Left column: the image */
+        .bio-col {
+            flex: 0 1 360px;
+        }
+
+        /* Middle column: bio, with clients below it */
+        .text-col {
+            flex: 1 1 0;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .bio-col img {
+            width: 100%;
+            height: auto;
+            margin: 0;
+            /* Same rounded corners as the project images */
+            border-radius: 7px;
+        }
+
+        .info-row .clients {
+            flex: 0 1 auto;
+            max-width: none;
+            margin: 0;
+        }
+
+        /* Under the bio: clients on the left, contact + inquiries on the right */
+        .lists-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 80px;
+        }
+
+        /* Contact on top, inquiries line below it */
+        .contact-col {
+            flex: 0 1 250px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .contact-col .contact {
+            flex: none;
+            padding-bottom: 0;
+        }
+
+        /* Contact links (e-mail, Instagram): black underline */
+        .contact a,
+        .contact a:visited,
+        .contact a:hover,
+        .contact a:active,
+        .contact a:focus {
+            text-decoration: underline;
+            text-decoration-color: #000000;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+        }
+
+        .inquiries a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Small screens: stack bio, clients and contact */
+        @media (max-width: 768px) {
+            .main_content {
+                margin-left: 20px;
+                margin-right: 20px;
+            }
+
+            .info-row {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .lists-row {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .bio-col,
+            .text-col,
+            .contact-col {
+                flex: none;
+                width: 100%;
+            }
+
+            /* Bio text runs the full width (it is 75% wide on larger screens) */
+            .bio {
+                width: 100%;
+            }
+        }
+        /* The page is short, so stretch it to the full screen height and push the footer to the bottom */
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* === Footer (same as index): e-mail, logo and Instagram side by side === */
+        footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 40px;
+            box-sizing: border-box;
+            border-top: 1px solid #333;
+        }
+
+        footer a {
+            color: #000000;
+            text-decoration: none;
+        }
+
+        footer .logo a {
+            font-family: "manufacturing-consent", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+
+            /* Same logo font as the index */
+            font-family: "owners-wide", sans-serif;
+            font-weight: 700;
+            font-style: normal;
+            text-transform: uppercase;
+            color: #000000;
+            font-size: 36px;
+            font-size: 96px;
+            /* Outline only: black stroke, no fill */
+            -webkit-text-fill-color: transparent;
+            -webkit-text-stroke: 1px #000000;
+            /* Footer logo font: Manufacturing Consent (the nav logo stays Owners Wide) */
+            font-family: "manufacturing-consent", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            text-transform: none;
+        }
+
+        .footer-link {
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            font-size: 15px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            footer {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+        }
+
+        /* Cursor: a 16px #d1baf7 square everywhere on the page, links and videos included */
+        .custom-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 25px;
+            /* Adjust size as needed */
+            height: 25px;
+            /*border: 2px solid #7f7f7f; /* black outline */
+            background-color: #d1baf7;
+            border-radius: 0%;
+            /* Make it a square */
+            pointer-events: none;
+            /* Ensure it doesn't block clicks */
+            z-index: 10000;
+            /* Keep it above all other elements */
+            transition: transform 0.1s ease, background-color 0.2s ease, opacity 0.2s ease;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            /* Start as hidden */
+        }
+        /* With a mouse: hide the normal arrow everywhere so only the square shows */
+        @media (hover: hover) and (pointer: fine) {
+            html,
+            body,
+            a,
+            video,
+            img {
+                cursor: none;
+            }
+        }
+
+        /* Touch screens have no mouse to follow: don't show the square */
+        @media not all and (hover: hover) and (pointer: fine) {
+            .custom-cursor {
+                display: none;
+            }
+        }
+        /* Over a link: the square spins */
+        @keyframes cursor-spin {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        .custom-cursor.is-on-link {
+            animation: cursor-spin 1.2s linear infinite;
+        }
+
+        /* People who turn off motion get a still square */
+        @media (prefers-reduced-motion: reduce) {
+            .custom-cursor.is-on-link {
+                animation: none;
+            }
+        }
+        /* === Text carousel above the nav: one line of text sliding left, on a loop === */
+        .marquee {
+            height: var(--marquee-h);
+            overflow: hidden;
+            background: #000000;
+            background: #c8c1bc;
+            color: #ffffff;
+            color: #000000;
+            display: flex;
+            align-items: center;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 30s linear infinite;
+        }
+
+        .marquee-track span {
+            flex: none;
+            white-space: nowrap;
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            /*font-size: calc(var(--marquee-h) * 0.8);*/
+            font-size: 26px;
+            font-style: italic;
+            text-transform: uppercase;
+            line-height: 1;
+            /* space between the end of one copy and the start of the next */
+            padding-right: 0.3em;
+        }
+
+        /* The text is in the track twice, so sliding by half loops seamlessly */
+        @keyframes marquee-scroll {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* People who turn off motion get still text */
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-track {
+                animation: none;
+            }
+        }
+        /* Hovering over a marquee pauses it; it carries on when the mouse leaves */
+        .marquee:hover .marquee-track {
+            animation-play-state: paused;
+        }
+        /* Marquee sits right on top of the footer, and the pair is pushed to the bottom of the page together */
+        body > .marquee {
+            margin-top: auto;
+        }
+
+        body > .marquee + footer {
+            margin-top: 0;
+        }
+        
+        /* Footer: three equal-width side columns, so the logo sits exactly in the centre
+           even though the e-mail address is wider than "Instagram" */
+        footer {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+        }
+
+        footer .logo {
+            justify-self: center;
+        }
+
+        footer .footer-link:last-child {
+            justify-self: end;
+            text-align: right;
+        }
+
+        /* Let the long e-mail address wrap instead of pushing the footer wider on phones */
+        footer .footer-link {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+        /* === Responsive nav (same as the index) ===
+           The logo shrinks with the screen width. Under 768px the nav links fold into
+           a hamburger on the right; the logo stays on the left. */
+        .logo a {
+            white-space: nowrap;
+        }
+
+        nav .logo a {
+            font-size: clamp(20px, 3.2vw, 26px);
+        }
+
+        .menu-toggle,
+        .mobile-menu {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            nav > ul {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: 6px;
+                width: 32px;
+                height: 32px;
+                padding: 0;
+                margin: 0 -4px 0 16px;
+                background: none;
+                border: 0;
+                cursor: pointer;
+            }
+
+            .menu-toggle span {
+                display: block;
+                width: 24px;
+                height: 2px;
+                margin: 0 auto;
+                background: #000000;
+                transition: transform 0.25s ease, opacity 0.25s ease;
+            }
+
+            /* Open: the three lines turn into an X */
+            .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            /* Black panel filling the screen below the nav, links in white with thin dividers */
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                height: calc(100vh - var(--nav-h));
+                height: calc(100dvh - var(--nav-h));
+                overflow-y: auto;
+                padding: 20px 20px 40px;
+                box-sizing: border-box;
+                background: #000000;
+            }
+
+            .mobile-menu[hidden] {
+                display: none;
+            }
+
+            .mobile-menu ul {
+                /* Stack the links (the desktop nav list is a row) */
+                display: block;
+                list-style: none;
+                margin: 0;
+                padding: 20px 0;
+                border-top: 1px solid #333;
+                border-bottom: 1px solid #333;
+                font-family: "ABC Areal", sans-serif;
+                font-weight: 400;
+                font-size: 24px;
+                text-transform: uppercase;
+            }
+
+            .mobile-menu li a {
+                display: block;
+                padding: 10px 0;
+                color: #ffffff;
+            }
+
+            /* The nav is positioned so the panel hangs from it */
+            nav {
+                position: relative;
+            }
+
+            /* Stop the page scrolling behind the open menu */
+            body.menu-open {
+                overflow: hidden;
+            }
+        }
+        /* === Responsive footer ===
+           The LK logo shrinks with the screen. On phones the logo sits centred on its own
+           row, with the e-mail on the left and Instagram on the right underneath it. */
+        footer .logo a {
+            font-size: clamp(64px, 12vw, 96px);
+        }
+
+        @media (max-width: 768px) {
+            footer {
+                /* Each link takes the width it needs, pushed to opposite sides */
+                grid-template-columns: auto auto;
+                justify-content: space-between;
+                grid-template-areas:
+                    "logo logo"
+                    "email insta";
+                row-gap: 20px;
+                column-gap: 16px;
+                padding: 32px 20px;
+            }
+
+            footer .logo {
+                grid-area: logo;
+            }
+
+            footer .footer-link:first-child {
+                grid-area: email;
+            }
+
+            footer .footer-link:last-child {
+                grid-area: insta;
+            }
+
+            .footer-link {
+                font-size: 13px;
+            }
+
+            /* Keep the e-mail on one line */
+            footer .footer-link:first-child {
+                white-space: nowrap;
+                overflow-wrap: normal;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <nav>
+            <div class="logo">
+                <a href="index.html">Liana Kornitzer</a>
+            </div>
+            <ul>
+                <li><a href="projects.html">Work</a></li>
+                <li><a href="info.html">Info</a></li>
+                <li><a href="mailto:lnkornitzer@gmail.com">Contact</a></li>
+            </ul>
+
+            <!-- Small screens: hamburger button (turns into an X when open) -->
+            <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <!-- Small screens: full-screen menu that drops down below the nav -->
+            <div class="mobile-menu" id="mobile-menu" hidden>
+                <ul>
+                    <li><a href="projects.html">Work</a></li>
+                    <li><a href="info.html">Info</a></li>
+                    <li><a href="mailto:lnkornitzer@gmail.com">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="main_content">
+        <!--<div class="bio">
+            Liana Kornitzer is a NYC-based stylist and set designer
+        </div>-->
+        <!-- Image on the left, text on the right -->
+        <div class="info-row">
+            <!-- Image on the left -->
+            <div class="bio-col">
+                <a href="https://www.wonderlandmagazine.com/2025/06/05/liana-land/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaf5xMJ-1iJay_KlnzRolPJcseQ6fYgpcTkhSopY20DdcTLXE5UuxkbV0RP8zg_aem_LoDhOZrtcrKx5XjRfG84Fw"><img src="LK_BioPic.gif" width="500" height="auto" alt="Liana Kornitzer"></a> 
+            </div>
+
+            <!-- Bio next to the image; clients and contact below the bio -->
+            <div class="text-col">
+                <div class="bio">
+                    Liana Kornitzer is a NYC-based creative stylist and set designer whose work explores the intersection of
+                    fashion,
+                    visual storytelling, and artistic expression. With an eye for distinctive aesthetics, she brings
+                    together
+                    vintage influences, thoughtful styling, and imaginative set design to create visually engaging
+                    experiences.
+                    Her practice spans creative direction, styling, and visual curation, reflecting a playful yet
+                    intentional
+                    approach to bringing ideas and environments to life. She also runs Liana Land, a vintage clothing brand.
+                </div>
+
+                <!-- Clients on the left, contact on the right -->
+                <div class="lists-row">
+                    <div class="clients">
+                        <li>Clients:
+                            <br><br>
+                            <ul>
+                                <li>Timberland</li>
+                                <li>Wonderland.</li>
+                                <li>PatBo</li>
+                                <li>Bottega Veneta</li>
+                                <li>Chelsea Manning</li>
+                                <li>Bokksu</li>
+                                <li>Hello Kitty</li>
+                                <li>Flanelle Magazine</li>
+                                <li>Simon Miller</li>
+                                <li>Melissa</li>
+                                <li>The Real Jelly</li>
+                                <li>Lazy Oaf</li>
+                                <li>BT21</li>
+                                <li>Collina Strada</li>
+
+                            </ul>
+                        </li>
+                    </div>
+
+                    <!-- Contact, with the inquiries line underneath -->
+                    <div class="contact-col">
+                        <div class="contact">
+                            <li>Contact:
+                                <br><br>
+                                <ul>
+                                    <li><a href="mailto:lnkornitzer@gmail.com" target="_blank">e-mail</a></li>
+                                    <li><a href="https://www.instagram.com/lifeofbananas/" target="_blank">Instagram</a></li>
+                                </ul>
+                            </li>
+                        </div>
+
+                        <div class="inquiries">
+                        For inquiries, please reach out to <a href="mailto:lnkornitzer@gmail.com" target="_blank">lnkornitzer[at]gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+           <!---- <div class="clients">
+                <li>Recognitions:
+                    <br><br>
+                    <ul>
+                        <li>
+                            <a
+                                href="https://www.wonderlandmagazine.com/2025/06/05/liana-land/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAac5x0Iy0COKdP0B_kgvzxD4jzxruxfLbdFVqtjky9hN_26cmh1vRvXF_XA4tw_aem_We19ymV3eP7Ai1QS9aariw">A
+                                Guide to Thriftting,<br> with Liana Land</a>
+                        </li>
+                    </ul>
+                </li>
+            </div>-->
+
+        </div>
+
+
+        <!-- <img src="LK_BioPic.gif" width="500" height="auto" alt="Liana Kornitzer"> -->
+
+
+
+
+    </div>
+
+    <!-- Text carousel above the footer: edit the text in both spans (they must match) -->
+    <div class="marquee" aria-label="Production Design, Set Design, Prop Styling">
+        <div class="marquee-track" aria-hidden="true">
+            <span>Production Design, Set Design, Prop Styling, Production Design, Set Design, Prop Styling, Production Design, Set Design, Prop Styling,</span>
+            <span>Production Design, Set Design, Prop Styling, Production Design, Set Design, Prop Styling, Production Design, Set Design, Prop Styling,</span>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-link"><a href="mailto:lnkornitzer@gmail.com" target="_blank">lnkornitzer[at]gmail.com</a></div>
+        <div class="logo">
+            <a href="index.html">LK</a>
+        </div>
+        <div class="footer-link"><a href="https://www.instagram.com/lifeofbananas/" target="_blank">Instagram</a></div>
+    </footer>
+
+    <script src="" async defer></script>
+
+    <!-- Custom cursor: the square that follows the mouse -->
+    <div class="custom-cursor" aria-hidden="true"></div>
+    <script>
+        (function () {
+            var cursor = document.querySelector('.custom-cursor');
+            if (!cursor || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+            // Move the square to the mouse and show it
+            document.addEventListener('mousemove', function (e) {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+                cursor.style.opacity = '1';
+            });
+
+            // Spin while the mouse is over a link (videos and the GIF are inside links too)
+            document.addEventListener('mouseover', function (e) {
+                cursor.classList.toggle('is-on-link', !!e.target.closest('a, button'));
+            });
+
+            // Hide it when the mouse leaves the window, show it again when it comes back
+            document.documentElement.addEventListener('mouseleave', function () {
+                cursor.style.opacity = '0';
+            });
+            document.documentElement.addEventListener('mouseenter', function () {
+                cursor.style.opacity = '1';
+            });
+        })();
+    </script>
+    <script>
+        // Small-screen menu: the hamburger opens/closes the panel; a link, Escape or widening the screen closes it
+        (function () {
+            var toggle = document.querySelector('.menu-toggle');
+            var menu = document.getElementById('mobile-menu');
+            function setOpen(open) {
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+                menu.hidden = !open;
+                document.body.classList.toggle('menu-open', open);
+            }
+            toggle.addEventListener('click', function () {
+                setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+            });
+            menu.addEventListener('click', function (e) {
+                if (e.target.closest('a')) setOpen(false);
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') setOpen(false);
+            });
+            window.matchMedia('(max-width: 768px)').addEventListener('change', function (e) {
+                if (!e.matches) setOpen(false);
+            });
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Projects – Liana Kornitzer</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://use.typekit.net/pxz7stv.css">
+    <link rel="stylesheet" href="https://use.typekit.net/pxz7stv.css">
+
+    <style>
+        body {
+            /*font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;*/
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 16px;
+            /*line-height: 1.5;*/
+            color: #000000;
+            
+            /*color: #fff;*/
+            background-color: #000;
+            background-color: #ffffff;
+            
+            margin: 0;
+            padding: 0;
+        }
+
+        .Manufacturing Consent Regular {
+            font-family: "manufacturing-consent", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        .Owners Wide Bold {
+            font-family: "owners-wide", sans-serif;
+            font-weight: 700;
+            font-style: normal;
+        }
+
+        .Owners Wide Regular {
+            font-family: "owners-wide", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+        .Owners Wide Medium {
+            font-family: "owners-wide", sans-serif;
+            font-weight: 500;
+            font-style: normal;
+        }
+
+        .Wedding Gothic ATF Bold {
+            font-family: "wedding-gothic-atf", sans-serif;
+            font-weight: 700;
+            font-style: normal;
+        }
+
+        /* Load ABC Areal Regular from the project folder */
+        @font-face {
+            font-family: "ABC Areal";
+            src: url("ABC Areal/WOFF2/ABCAreal-Regular.woff2") format("woff2");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        .ABCAreal-Regular {
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: "ABC Areal Semi Mono";
+            src: url("ABC Areal Semi Mono/WOFF2/ABCArealSemiMono-Regular.woff2") format("woff2");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        .ABCArealSemiMono-Regular {
+            font-family: "ABC Areal Semi Mono", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        .main_content {
+            margin: 40px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 24px;
+            /*padding: 40px 48px;*/
+            box-sizing: border-box;
+        }
+
+        .video {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .video video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Landing video stops a little short of the bottom of the screen,
+           leaving a thin strip of the page background showing below it */
+        .landingvid .video {
+            height: calc(100vh - 20px);
+        }
+
+        /* Small screens: shrink the landing video to show the whole frame instead of cropping it to fill the screen */
+        @media (max-width: 768px) {
+            .landingvid .video {
+                height: auto;
+            }
+
+            /* Video sets its own height from its real shape, so any shape fits with no bars */
+            .landingvid .video video {
+                position: static;
+                height: auto;
+                display: block;
+            }
+        }
+
+        .title {
+            font-size: 24px;
+        }
+
+        .logo a {
+            /*font-family: "manufacturing-consent", sans-serif;
+            font-weight: 400;
+            font-style: normal;*/
+            font-size: 36px;
+            font-size: 26px;
+            font-family: "owners-wide", sans-serif;
+            font-weight: 700;
+            font-style: normal;
+            text-transform: uppercase;
+            color: #fff;
+            color: #000000;
+            text-decoration: none;
+            /*font-size: 46px;*/
+        }
+
+        /* === Nav: starts at the bottom of the first screen, then sticks to the top === */
+        :root {
+            --nav-h: 58px;
+            --marquee-h: 52px;
+        }
+
+        /* Header = text carousel + nav. It sticks to the top as one piece,
+           so the carousel moves with the nav. The landing video sits behind it. */
+        .site-header {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+            /* + 1px for the linebar between the marquee and the nav */
+            margin-bottom: calc(-1 * (var(--marquee-h) + var(--nav-h) + 1px));
+            z-index: 10;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: var(--nav-h);
+            padding: 0 40px;
+            box-sizing: border-box;
+            font-size: 18px;
+            font-size: 13px;
+            font-size: 15px;
+            /* White background so the nav stays readable over videos while scrolling */
+            background: #ffffff;
+        }
+
+        nav a {
+            color: #fff;
+            color: #000000;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 80px;
+            gap: 40px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --nav-h: 46px;
+                --marquee-h: 36px;
+            }
+
+            nav {
+                padding: 0 20px;
+                font-size: 13px;
+            }
+
+            nav ul {
+                gap: 24px;
+            }
+        }
+
+        /* === Footer: e-mail, logo and Instagram side by side === */
+        footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 40px;
+            box-sizing: border-box;
+            border-top: 1px solid #333;
+        }
+
+        footer a {
+            color: #000000;
+            text-decoration: none;
+        }
+
+        /* .logo a is white for the glass nav; keep the footer logo readable on the white page */
+        footer .logo a {
+            font-family:"manufacturing-consent", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            color: #000000;
+            font-size: 96px;
+            /* Outline only: black stroke, no fill (same as the info page) */
+            -webkit-text-fill-color: transparent;
+            -webkit-text-stroke: 1px #000000;
+            /* Footer logo font: Manufacturing Consent (the nav logo stays Owners Wide) */
+            font-family: "manufacturing-consent", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            text-transform: none;
+        }
+
+        .footer-link {
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            font-size: 13px;
+            font-size: 15px;
+            text-transform: uppercase;
+        }
+
+        /* === Projects: video on the left, details on the right === */
+        .main_content {
+            flex-direction: column;
+            padding-top: 40px;
+            padding-bottom: 40px;
+        }
+
+        .projects {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            /* Space between each project and the line next to it */
+            gap: 48px;
+        }
+
+        /* Thin divider line between projects (matches the footer's top line) */
+        .linebar {
+            width: 100%;
+            height: 0;
+            border-top: 1px solid #000000;
+        }
+
+        .project {
+            display: flex;
+            align-items: center;
+            gap: 120px;
+        }
+
+        .project video,
+        .project img {
+            flex: 0 0 60%;
+            width: 60%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
+            border-radius: 30px;
+            border-radius: 7px;
+        }
+
+        /* A video wrapped in a link: the link takes the video's 60% slot */
+        .project-link {
+            flex: 0 0 60%;
+            width: 60%;
+            display: block;
+        }
+
+        .project-link video,
+        .project-link img {
+            flex: none;
+            width: 100%;
+        }
+
+        .project-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 23px;
+            font-size: 36px;
+            font-size: 33px;
+            /*font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            font-style: normal;*/
+
+            /*font-family: "owners-wide", sans-serif;
+            font-weight: 400;
+            font-style: normal;*/
+            font-family: "owners-wide", sans-serif;
+            font-weight: 500;
+            font-style: normal;
+            text-transform: uppercase;
+        }
+
+        .subtext {
+            font-size: 13px;
+            font-size: 15px;
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        /* Center project: 1920 × 1080 (16:9), shrinks to fit smaller screens */
+        .centerproject {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .centerproject video {
+            width: 100%;
+            max-width: 1920px;
+            aspect-ratio: 1920 / 1080;
+            object-fit: cover;
+            display: block;
+            border-radius: 30px;
+            border-radius: 7px;
+        }
+
+        /* Link around the center video: take the same full width as the video, not the 60% slot */
+        .centerproject .project-link {
+            flex: none;
+            width: 100%;
+            max-width: 1920px;
+        }
+
+        /* Keep the caption on the left, lined up with the video's left edge */
+        .centerproject .project-info {
+            width: 100%;
+            max-width: 1920px;
+            text-align: left;
+            /* Same title font as the other projects: Owners Wide Medium */
+            font-family: "owners-wide", sans-serif;
+            font-weight: 500;
+            font-style: normal;
+        }
+
+        /* Project info: fades in from below while hovering the video.
+           Only on devices that can hover, so phones still show the text. */
+        @media (hover: hover) {
+
+            .Project1 .project-info,
+            .Project2 .project-info,
+            .centerproject .project-info {
+                opacity: 0;
+                transform: translateY(40px);
+                transition: opacity 0.8s ease, transform 0.8s ease;
+            }
+
+            .Project1 video:hover~.project-info,
+            .project-link:hover~.project-info,
+            .Project2 video:hover~.project-info,
+            .centerproject video:hover~.project-info {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (hover: hover) and (prefers-reduced-motion: reduce) {
+
+            .Project1 .project-info,
+            .Project2 .project-info,
+            .centerproject .project-info {
+                transform: none;
+                transition: opacity 0.4s ease;
+            }
+        }
+
+        /* Project1: text on the left, video on the right */
+        .Project1 {
+            flex-direction: row-reverse;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 768px) {
+            .project {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 24px;
+
+            }
+
+            .project video,
+            .project-link {
+                width: 100%;
+                flex-basis: auto;
+            }
+
+            /* Tighter 20px side margins for the projects on small screens */
+            .main_content {
+                margin-left: 20px;
+                margin-right: 20px;
+            }
+
+            /* Footer matches the projects' 20px sides on small screens */
+            footer {
+                padding-left: 20px;
+                padding-right: 20px;
+                font-size: 13px;
+            }
+        }
+
+        /* Cursor: a 16px #d1baf7 square everywhere on the page, links and videos included */
+        .custom-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 25px;
+            /* Adjust size as needed */
+            height: 25px;
+            /*border: 2px solid #7f7f7f; /* black outline */
+            background-color: #d1baf7;
+            border-radius: 0%;
+            /* Make it a square */
+            pointer-events: none;
+            /* Ensure it doesn't block clicks */
+            z-index: 10000;
+            /* Keep it above all other elements */
+            transition: transform 0.1s ease, background-color 0.2s ease, opacity 0.2s ease;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            /* Start as hidden */
+        }
+
+        /* With a mouse: hide the normal arrow everywhere so only the square shows */
+        @media (hover: hover) and (pointer: fine) {
+
+            html,
+            body,
+            a,
+            video,
+            img {
+                cursor: none;
+            }
+        }
+
+        /* Touch screens have no mouse to follow: don't show the square */
+        @media not all and (hover: hover) and (pointer: fine) {
+            .custom-cursor {
+                display: none;
+            }
+        }
+
+        /* Over a link: the square spins */
+        @keyframes cursor-spin {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        .custom-cursor.is-on-link {
+            animation: cursor-spin 1.2s linear infinite;
+        }
+
+        /* People who turn off motion get a still square */
+        @media (prefers-reduced-motion: reduce) {
+            .custom-cursor.is-on-link {
+                animation: none;
+            }
+        }
+
+        /* === Text carousels (clients above the nav, services above the footer): one line sliding left, on a loop === */
+        .marquee {
+            height: var(--marquee-h);
+            overflow: hidden;
+            background: #000000;
+            background: #d1baf7;
+            color: #ffffff;
+            color: #000000;
+            display: flex;
+            align-items: center;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 30s linear infinite;
+        }
+
+        .marquee-track>span {
+            flex: none;
+            white-space: nowrap;
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            /*font-size: calc(var(--marquee-h) * 0.8);*/
+            font-size: 26px;
+            font-style: italic;
+            text-transform: uppercase;
+            line-height: 1;
+            /* space between the end of one copy and the start of the next */
+            padding-right: 0.3em;
+        }
+
+        /* The text is in the track twice, so sliding by half loops seamlessly */
+        @keyframes marquee-scroll {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* People who turn off motion get still text */
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-track {
+                animation: none;
+            }
+        }
+
+        /* The client list is about 2.5x longer, so give it more time to keep the same speed */
+        .clients-marquee .marquee-track {
+            animation-duration: 75s;
+        }
+
+        /* Diamonds between the client names: 18px, upright (not italic) */
+        .marquee-track .sep {
+            font-size: 18px;
+            font-style: normal;
+            vertical-align: middle;
+            /* extra space on each side, between the diamond and the names */
+            margin: 0 10px;
+        }
+
+        /* Hovering over a marquee pauses it; it carries on when the mouse leaves */
+        .marquee:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        /* The marquee above the footer: #9a8d82 background */
+        body>.marquee {
+            background: #c8c1bc;
+        }
+        /* Footer: three equal-width side columns, so the logo sits exactly in the centre
+           even though the e-mail address is wider than "Instagram" */
+        footer {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+        }
+
+        footer .logo {
+            justify-self: center;
+        }
+
+        footer .footer-link:last-child {
+            justify-self: end;
+            text-align: right;
+        }
+
+        /* Let the long e-mail address wrap instead of pushing the footer wider on phones */
+        footer .footer-link {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+        /* Landing video slideshow: the three videos sit on top of each other and cut straight from one to the next */
+        .landingvid .landing-slide {
+            opacity: 0;
+        }
+
+        .landingvid .landing-slide.is-active {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            /* The first video sets the frame height; the others fill that same frame */
+            .landingvid .landing-slide + .landing-slide {
+                position: absolute;
+                inset: 0;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+        /* === Responsive nav ===
+           The logo shrinks with the screen width (46px on a laptop, smaller on narrow screens).
+           Under 768px the nav links fold into a hamburger on the right; the logo stays on the left. */
+        .logo a {
+            font-size: clamp(20px, 3.2vw, 26px);
+            white-space: nowrap;
+        }
+
+        .menu-toggle,
+        .mobile-menu {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            nav > ul {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: 6px;
+                width: 32px;
+                height: 32px;
+                padding: 0;
+                margin: 0 -4px 0 16px;
+                background: none;
+                border: 0;
+                cursor: pointer;
+            }
+
+            .menu-toggle span {
+                display: block;
+                width: 24px;
+                height: 2px;
+                margin: 0 auto;
+                background: #000000;
+                transition: transform 0.25s ease, opacity 0.25s ease;
+            }
+
+            /* Open: the three lines turn into an X */
+            .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            /* Black panel filling the screen below the header, links in white with thin dividers */
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                height: calc(100vh - var(--marquee-h) - var(--nav-h) - 1px);
+                height: calc(100dvh - var(--marquee-h) - var(--nav-h) - 1px);
+                overflow-y: auto;
+                padding: 20px 20px 40px;
+                box-sizing: border-box;
+                background: #000000;
+            }
+
+            .mobile-menu[hidden] {
+                display: none;
+            }
+
+            .mobile-menu ul {
+                /* Stack the links (the desktop nav list is a row) */
+                display: block;
+                list-style: none;
+                margin: 0;
+                padding: 20px 0;
+                border-top: 1px solid #333;
+                font-family: "ABC Areal", sans-serif;
+                font-weight: 400;
+                font-size: 24px;
+                text-transform: uppercase;
+            }
+
+            .mobile-menu ul:last-child {
+                border-bottom: 1px solid #333;
+            }
+
+            .mobile-menu li a {
+                display: block;
+                padding: 10px 0;
+                color: #ffffff;
+            }
+
+            /* The nav is positioned so the panel hangs from it */
+            nav {
+                position: relative;
+            }
+
+            /* Stop the page scrolling behind the open menu */
+            body.menu-open {
+                overflow: hidden;
+            }
+        }
+        /* === Responsive footer ===
+           The LK logo shrinks with the screen. On phones the logo sits centred on its own
+           row, with the e-mail on the left and Instagram on the right underneath it. */
+        footer .logo a {
+            font-size: clamp(64px, 12vw, 96px);
+        }
+
+        @media (max-width: 768px) {
+            footer {
+                /* Each link takes the width it needs, pushed to opposite sides */
+                grid-template-columns: auto auto;
+                justify-content: space-between;
+                grid-template-areas:
+                    "logo logo"
+                    "email insta";
+                row-gap: 20px;
+                column-gap: 16px;
+                padding: 32px 20px;
+            }
+
+            footer .logo {
+                grid-area: logo;
+            }
+
+            footer .footer-link:first-child {
+                grid-area: email;
+            }
+
+            footer .footer-link:last-child {
+                grid-area: insta;
+            }
+
+            .footer-link {
+                font-size: 13px;
+            }
+
+            /* Keep the e-mail on one line */
+            footer .footer-link:first-child {
+                white-space: nowrap;
+                overflow-wrap: normal;
+            }
+        }
+        /* === Projects page ===
+           No landing video here, so the header takes its own space instead of overlapping
+           the content, and the page stretches so the footer sits at the bottom. */
+        .site-header {
+            margin-bottom: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-content {
+            flex: 1 0 auto;
+        }
+
+        /* Nav logo size for this page (from the original projects.html) */
+        .logo a {
+            font-size: clamp(20px, 3.2vw, 26px);
+        }
+
+        /* Keep the footer LK at its own size */
+        footer .logo a {
+            font-size: clamp(64px, 12vw, 96px);
+        }
+        /* === Project grid: two columns, video with title + grey detail line below === */
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 20px;
+            row-gap: 72px;
+            padding: 64px 40px 96px;
+            box-sizing: border-box;
+        }
+
+        .grid-item {
+            display: block;
+            color: #000000;
+            text-decoration: none;
+        }
+
+        .grid-media {
+            width: 100%;
+            aspect-ratio: 16 / 9.3;
+            overflow: hidden;
+            /* Same rounded corners as the other project images */
+            border-radius: 7px;
+            background: #f2f2f2;
+        }
+
+        .grid-media video,
+        .grid-media img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .grid-title,
+        .grid-subtext {
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            font-size: 15px;
+            line-height: 1.15;
+        }
+
+        .grid-title {
+            margin-top: 10px;
+            color: #000000;
+            text-transform: uppercase;
+            font-family: "owners-wide", sans-serif;
+            font-weight: 500;
+            font-style: normal;
+        }
+
+        .grid-subtext {
+            color: #8a8a8a;
+            /*text-transform: uppercase;*/
+        }
+
+        /* Phones: one project per row */
+        @media (max-width: 768px) {
+            .project-grid {
+                grid-template-columns: 1fr;
+                row-gap: 48px;
+                padding: 32px 20px 64px;
+            }
+
+            .grid-title,
+            .grid-subtext {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="marquee clients-marquee"
+            aria-label="Clients: Timberland, Wonderland., PatBo, Bottega Veneta, Chelsea Manning, Bokksu, Hello Kitty, Flanelle Magazine, Simon Miller, The Real Jelly, Lazy Oaf, BT21, Collina Strada">
+            <!-- Client list (same as the info page): edit both spans, they must match -->
+            <div class="marquee-track" aria-hidden="true">
+                <span>Timberland <span class="sep">♦</span> Wonderland. <span class="sep">♦</span> PatBo <span
+                        class="sep">♦</span> Bottega Veneta <span class="sep">♦</span> Chelsea Manning <span
+                        class="sep">♦</span> Bokksu <span class="sep">♦</span> Hello Kitty <span class="sep">♦</span>
+                    Flanelle Magazine <span class="sep">♦</span> Simon Miller <span class="sep">♦</span> The Real Jelly
+                    <span class="sep">♦</span> Lazy Oaf <span class="sep">♦</span> BT21 <span class="sep">♦</span>
+                    Collina Strada <span class="sep">♦</span> Timberland <span class="sep">♦</span> Wonderland. <span
+                        class="sep">♦</span> PatBo <span class="sep">♦</span> Bottega Veneta <span class="sep">♦</span>
+                    Chelsea Manning <span class="sep">♦</span> Bokksu <span class="sep">♦</span> Hello Kitty <span
+                        class="sep">♦</span> Flanelle Magazine <span class="sep">♦</span> Simon Miller <span
+                        class="sep">♦</span> The Real Jelly <span class="sep">♦</span> Lazy Oaf <span
+                        class="sep">♦</span> BT21 <span class="sep">♦</span> Collina Strada <span
+                        class="sep">♦</span></span>
+                <span>Timberland <span class="sep">♦</span> Wonderland. <span class="sep">♦</span> PatBo <span
+                        class="sep">♦</span> Bottega Veneta <span class="sep">♦</span> Chelsea Manning <span
+                        class="sep">♦</span> Bokksu <span class="sep">♦</span> Hello Kitty <span class="sep">♦</span>
+                    Flanelle Magazine <span class="sep">♦</span> Simon Miller <span class="sep">♦</span> The Real Jelly
+                    <span class="sep">♦</span> Lazy Oaf <span class="sep">♦</span> BT21 <span class="sep">♦</span>
+                    Collina Strada <span class="sep">♦</span> Timberland <span class="sep">♦</span> Wonderland. <span
+                        class="sep">♦</span> PatBo <span class="sep">♦</span> Bottega Veneta <span class="sep">♦</span>
+                    Chelsea Manning <span class="sep">♦</span> Bokksu <span class="sep">♦</span> Hello Kitty <span
+                        class="sep">♦</span> Flanelle Magazine <span class="sep">♦</span> Simon Miller <span
+                        class="sep">♦</span> The Real Jelly <span class="sep">♦</span> Lazy Oaf <span
+                        class="sep">♦</span> BT21 <span class="sep">♦</span> Collina Strada <span
+                        class="sep">♦</span></span>
+            </div>
+        </div>
+
+        <!-- Line between the client marquee and the nav -->
+        <div class="linebar"></div>
+
+        <nav>
+            <div class="logo">
+                <a href="index.html">Liana Kornitzer</a>
+            </div>
+            <ul>
+                <!-- <li><a href="index.html">LianaLand</a></li> -->
+                <li><a href="projects.html">Work</a></li>
+                <li><a href="info.html">Info</a></li>
+                <li><a href="mailto:lnkornitzer@gmail.com">Contact</a></li>
+            </ul>
+
+            <!-- Small screens: hamburger button (turns into an X when open) -->
+            <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <!-- Small screens: full-screen menu that drops down below the nav -->
+            <div class="mobile-menu" id="mobile-menu" hidden>
+                <ul>
+                    <li><a href="projects.html">Work</a></li>
+                    <li><a href="info.html">Info</a></li>
+                    <li><a href="mailto:lnkornitzer@gmail.com">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Projects: two per row, video on top with the title and a grey line of detail underneath.
+         Same projects and order as the index. -->
+    <main class="page-content">
+        <div class="project-grid">
+            <a class="grid-item" href="project2.html">
+                <div class="grid-media">
+                    <video autoplay muted loop playsinline>
+                        <source src="videos/Timberland_Cover.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="grid-title">Timberland</div>
+                <div class="grid-subtext">Penalty Princess Production Design</div>
+            </a>
+
+            <a class="grid-item" href="project3.html">
+                <div class="grid-media">
+                    <video autoplay muted loop playsinline>
+                        <source src="videos/ayrastarr_Vid.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="grid-title">Ayra Starr – Wonderland Autumn Issue</div>
+                <div class="grid-subtext">Set Design for Autumn 2024 issue</div>
+            </a>
+
+            <a class="grid-item" href="project4.html">
+                <div class="grid-media">
+                    <video autoplay muted loop playsinline>
+                        <source src="videos/TheRealJelly.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="grid-title">The Real Jelly</div>
+                <div class="grid-subtext">Prop styling for The Real Jelly Campaign</div>
+            </a>
+
+            <a class="grid-item" href="project5.html">
+                <div class="grid-media">
+                    <video autoplay muted loop playsinline>
+                        <source src="videos/FM.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="grid-title">Flanelle Magazine</div>
+                <div class="grid-subtext">Prop styling for Flanelle Magazine</div>
+            </a>
+
+            <a class="grid-item" href="project1.html">
+                <div class="grid-media">
+                    <video autoplay muted loop playsinline>
+                        <source src="videos/Sevenwonders.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="grid-title">Seven Wonders Collective: Sterling Silver</div>
+                <div class="grid-subtext">Special curation of sterling silver</div>
+            </a>
+
+            <a class="grid-item" href="">
+                <div class="grid-media">
+                    <video autoplay muted loop playsinline>
+                        <source src="videos/PatBo_vid1.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="grid-title">PatBo – Femme Frames</div>
+                <div class="grid-subtext">Set design for fashion show</div>
+            </a>
+
+            <a class="grid-item" href="">
+                <div class="grid-media">
+                    <video autoplay muted loop playsinline>
+                        <source src="videos/HelloKitty.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="grid-title">Hello Kitty & Friends * Bokksu</div>
+                <div class="grid-subtext">Set design for pop-up event</div>
+            </a>
+
+            <a class="grid-item" href="">
+                <div class="grid-media">
+                    <video autoplay muted loop playsinline>
+                        <source src="videos/Melissa-LazyOaf.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="grid-title">Melissa * Lazy Oaf</div>
+                <div class="grid-subtext">Set design for collaboration shop installation</div>
+            </a>
+
+            <a class="grid-item" href="">
+                <div class="grid-media">
+                    <video autoplay muted loop playsinline>
+                        <source src="videos/CS-Melissa.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="grid-title">Collina Strada * Melissa</div>
+                <div class="grid-subtext">Set design for collaboration shop installation</div>
+            </a>
+
+            <a class="grid-item" href="">
+                <div class="grid-media">
+                    <video autoplay muted loop playsinline>
+                        <source src="videos/Melissa_MiniDream.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="grid-title">Melissa Mini Dream Room</div>
+                <div class="grid-subtext">Set design for shop installation</div>
+            </a>
+        </div>
+    </main>
+
+    <div class="marquee" aria-label="Production Design, Set Design, Prop Styling">
+        <div class="marquee-track" aria-hidden="true">
+            <span>Production Design, Set Design, Prop Styling, Production Design, Set Design, Prop Styling, Production
+                Design, Set Design, Prop Styling,</span>
+            <span>Production Design, Set Design, Prop Styling, Production Design, Set Design, Prop Styling, Production
+                Design, Set Design, Prop Styling,</span>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-link"><a href="mailto:lnkornitzer@gmail.com" target="_blank">lnkornitzer[at]gmail.com</a></div>
+        <div class="logo">
+            <a href="index.html">LK</a>
+        </div>
+        <div class="footer-link"><a href="https://www.instagram.com/lifeofbananas/" target="_blank">Instagram</a></div>
+    </footer>
+
+    <!-- Custom cursor: the square that follows the mouse -->
+    <div class="custom-cursor" aria-hidden="true"></div>
+    <script>
+        (function () {
+            var cursor = document.querySelector('.custom-cursor');
+            if (!cursor || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+            // Move the square to the mouse and show it
+            document.addEventListener('mousemove', function (e) {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+                cursor.style.opacity = '1';
+            });
+
+            // Spin while the mouse is over a link (videos and the GIF are inside links too)
+            document.addEventListener('mouseover', function (e) {
+                cursor.classList.toggle('is-on-link', !!e.target.closest('a, button'));
+            });
+
+            // Hide it when the mouse leaves the window, show it again when it comes back
+            document.documentElement.addEventListener('mouseleave', function () {
+                cursor.style.opacity = '0';
+            });
+            document.documentElement.addEventListener('mouseenter', function () {
+                cursor.style.opacity = '1';
+            });
+        })();
+    </script>
+    <script>
+        // Small-screen menu: the hamburger opens/closes the panel; a link, Escape or widening the screen closes it
+        (function () {
+            var toggle = document.querySelector('.menu-toggle');
+            var menu = document.getElementById('mobile-menu');
+            function setOpen(open) {
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+                menu.hidden = !open;
+                document.body.classList.toggle('menu-open', open);
+            }
+            toggle.addEventListener('click', function () {
+                setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+            });
+            menu.addEventListener('click', function (e) {
+                if (e.target.closest('a')) setOpen(false);
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') setOpen(false);
+            });
+            window.matchMedia('(max-width: 768px)').addEventListener('change', function (e) {
+                if (!e.matches) setOpen(false);
+            });
+        })();
+    </script>
+</body>
+
+</html>
