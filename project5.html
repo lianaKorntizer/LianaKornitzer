@@ -111,12 +111,6 @@
             font-family: "manufacturing-consent", sans-serif;
             font-weight: 400;
             font-style: normal;
-
-            /* Same logo font as the index */
-            font-family: "owners-wide", sans-serif;
-            font-weight: 700;
-            font-style: normal;
-            text-transform: uppercase;
             color: #fff;
             text-decoration: none;
             font-size: 36px;
@@ -204,7 +198,7 @@
             /* Outline only: white stroke, no fill (same as the info page) */
             -webkit-text-fill-color: transparent;
             -webkit-text-stroke: 1px #fff;
-            /* Footer logo font: Manufacturing Consent (the nav logo stays Owners Wide) */
+            /* Footer logo font: Manufacturing Consent */
             font-family: "manufacturing-consent", sans-serif;
             font-weight: 400;
             font-style: normal;
@@ -420,8 +414,10 @@
             opacity: 0;
             /* Start as hidden */
         }
+
         /* With a mouse: hide the normal arrow everywhere so only the square shows */
         @media (hover: hover) and (pointer: fine) {
+
             html,
             body,
             a,
@@ -437,6 +433,7 @@
                 display: none;
             }
         }
+
         /* Over a link: the square spins */
         @keyframes cursor-spin {
             from {
@@ -475,7 +472,7 @@
         }
 
         /* Project info between the nav and the landing video, lined up with the nav's sides */
-        body > .project-info {
+        body>.project-info {
             box-sizing: border-box;
             text-transform: uppercase;
             /* Owners Wide Medium, 76px (same size as project1) */
@@ -488,10 +485,11 @@
         }
 
         @media (max-width: 768px) {
-            body > .project-info {
+            body>.project-info {
                 padding: 16px 16px;
             }
         }
+
         /* Footer: three equal-width side columns, so the logo sits exactly in the centre
            even though the e-mail address is wider than "Instagram" */
         footer {
@@ -513,9 +511,10 @@
             min-width: 0;
             overflow-wrap: anywhere;
         }
+
         /* Project title: 76px on wide screens, scaling down on narrow ones so long words
            (e.g. "COLLECTIVE:") don't push the page wider than a phone screen */
-        body > .project-info {
+        body>.project-info {
             font-size: clamp(26px, 8vw, 76px);
             overflow-wrap: break-word;
         }
@@ -528,7 +527,7 @@
         }
 
         nav .logo a {
-            font-size: clamp(18px, 1.81vw, 26px);
+            font-size: clamp(30px, 3.2vw, 36px);
         }
 
         .menu-toggle,
@@ -537,7 +536,7 @@
         }
 
         @media (max-width: 768px) {
-            nav > ul {
+            nav>ul {
                 display: none;
             }
 
@@ -626,6 +625,7 @@
                 overflow: hidden;
             }
         }
+
         /* === Responsive footer ===
            The LK logo shrinks with the screen. On phones the logo sits centred on its own
            row, with the e-mail on the left and Instagram on the right underneath it. */
@@ -683,7 +683,8 @@
         </ul>
 
         <!-- Small screens: hamburger button (turns into an X when open) -->
-        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+            aria-controls="mobile-menu">
             <span></span><span></span><span></span>
         </button>
 
@@ -698,7 +699,12 @@
     </nav>
 
     <div class="landingvid">
-       <img src="videos/FM.gif" width="100%" height="auto">
+        <!--<img src="Covers/FM.gif" width="100%" height="auto">-->
+        <div class="video">
+            <video autoplay muted loop playsinline>
+                <source src="Covers/FM.mp4" type="video/mp4">
+            </video>
+        </div>
     </div>
 
     <!-- Project info: below the landing video -->
@@ -713,14 +719,15 @@
             <div class="credits">
                 <div class="subtext credits-title">CREDITS</div>
                 <div class="linebar"></div>
-                <div class="subtext credit-row"><span class="credit-role">PROP STYLING:</span><span>Liana Kornitzer</span>
+                <div class="subtext credit-row"><span class="credit-role">PROP STYLING:</span><span>Liana
+                        Kornitzer</span>
                 </div>
                 <div class="linebar"></div>
-                
+
                 <div class="subtext credit-row"><span class="credit-role">PHOTOGRAPHY:</span><span>Unknown</span>
                 </div>
                 <div class="linebar"></div>
-               
+
             </div>
         </div>
 
@@ -737,10 +744,10 @@
         <div class="content2">
             <img src="videos/flanelle magazine/FM1.jpg" width="100%" height="auto">
             <img src="videos/flanelle magazine/FM2.jpg" width="100%" height="auto">
-            
+
         </div>
 
-         <div class="content2">
+        <div class="content2">
             <img src="videos/flanelle magazine/FM5.jpg" width="100%" height="auto">
             <img src="videos/flanelle magazine/FM6.jpg" width="100%" height="auto">
             <img src="videos/flanelle magazine/FM8.jpg" width="100%" height="auto">
@@ -748,7 +755,8 @@
 
     </div>
     <footer>
-        <div class="footer-link"><a href="mailto:lnkornitzer@gmail.com" target="_blank">lnkornitzer[at]gmail.com</a></div>
+        <div class="footer-link"><a href="mailto:lnkornitzer@gmail.com" target="_blank">lnkornitzer[at]gmail.com</a>
+        </div>
         <div class="logo">
             <a href="index.html">LK</a>
         </div>

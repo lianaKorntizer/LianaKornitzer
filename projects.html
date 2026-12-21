@@ -22,11 +22,8 @@
             font-style: normal;
             font-size: 16px;
             /*line-height: 1.5;*/
-            color: #000000;
-            
-            /*color: #fff;*/
-            background-color: #000;
-            background-color: #ffffff;
+            color: #ffffff;
+            background-color: #000000;
             
             margin: 0;
             padding: 0;
@@ -139,17 +136,17 @@
         }
 
         .logo a {
-            /*font-family: "manufacturing-consent", sans-serif;
+            font-family: "manufacturing-consent", sans-serif;
             font-weight: 400;
-            font-style: normal;*/
+            font-style: normal;
             font-size: 36px;
-            font-size: 26px;
+            /*font-size: 26px;
             font-family: "owners-wide", sans-serif;
             font-weight: 700;
             font-style: normal;
-            text-transform: uppercase;
-            color: #fff;
-            color: #000000;
+            text-transform: uppercase;*/
+            color: #ffffff;
+            /*color: #000000;*/
             text-decoration: none;
             /*font-size: 46px;*/
         }
@@ -183,11 +180,12 @@
             font-size: 15px;
             /* White background so the nav stays readable over videos while scrolling */
             background: #ffffff;
+            background: transparent;
         }
 
         nav a {
-            color: #fff;
-            color: #000000;
+            color: #ffffff;
+            /*color: #000000;*/
             text-decoration: none;
         }
 
@@ -229,10 +227,12 @@
             padding: 40px;
             box-sizing: border-box;
             border-top: 1px solid #333;
+            Border-top: 1px solid #ffffff;
         }
 
         footer a {
             color: #000000;
+            color: #ffffff;
             text-decoration: none;
         }
 
@@ -241,12 +241,12 @@
             font-family:"manufacturing-consent", sans-serif;
             font-weight: 400;
             font-style: normal;
-            color: #000000;
+            color: #ffffff;
             font-size: 96px;
             /* Outline only: black stroke, no fill (same as the info page) */
             -webkit-text-fill-color: transparent;
-            -webkit-text-stroke: 1px #000000;
-            /* Footer logo font: Manufacturing Consent (the nav logo stays Owners Wide) */
+            -webkit-text-stroke: 1px #ffffff;
+            /* Footer logo font: Manufacturing Consent */
             font-family: "manufacturing-consent", sans-serif;
             font-weight: 400;
             font-style: normal;
@@ -280,7 +280,7 @@
         .linebar {
             width: 100%;
             height: 0;
-            border-top: 1px solid #000000;
+            border-top: 1px solid #ffffff;
         }
 
         .project {
@@ -655,6 +655,7 @@
                 height: 2px;
                 margin: 0 auto;
                 background: #000000;
+                background: #ffffff;
                 transition: transform 0.25s ease, opacity 0.25s ease;
             }
 
@@ -716,6 +717,11 @@
             /* The nav is positioned so the panel hangs from it */
             nav {
                 position: relative;
+            }
+
+            /* Menu open: solid black nav so the page doesn't show through behind it */
+            nav:has(.mobile-menu:not([hidden])) {
+                background: #000000;
             }
 
             /* Stop the page scrolling behind the open menu */
@@ -784,7 +790,8 @@
 
         /* Nav logo size for this page (from the original projects.html) */
         .logo a {
-            font-size: clamp(20px, 3.2vw, 26px);
+            /*font-size: clamp(20px, 3.2vw, 26px);*/
+            font-size: clamp(30px, 3.2vw, 36px);
         }
 
         /* Keep the footer LK at its own size */
@@ -811,7 +818,6 @@
             width: 100%;
             aspect-ratio: 16 / 9.3;
             overflow: hidden;
-            /* Same rounded corners as the other project images */
             border-radius: 7px;
             background: #f2f2f2;
         }
@@ -834,7 +840,7 @@
 
         .grid-title {
             margin-top: 10px;
-            color: #000000;
+            color: #ffffff;
             text-transform: uppercase;
             font-family: "owners-wide", sans-serif;
             font-weight: 500;
@@ -932,7 +938,7 @@
             <a class="grid-item" href="project2.html">
                 <div class="grid-media">
                     <video autoplay muted loop playsinline>
-                        <source src="videos/Timberland_Cover.mp4" type="video/mp4">
+                        <source src="covers/Timberland_Cover.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="grid-title">Timberland</div>
@@ -942,7 +948,7 @@
             <a class="grid-item" href="project3.html">
                 <div class="grid-media">
                     <video autoplay muted loop playsinline>
-                        <source src="videos/ayrastarr_Vid.mp4" type="video/mp4">
+                        <source src="covers/ayrastarr_Vid.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="grid-title">Ayra Starr – Wonderland Autumn Issue</div>
@@ -952,7 +958,7 @@
             <a class="grid-item" href="project4.html">
                 <div class="grid-media">
                     <video autoplay muted loop playsinline>
-                        <source src="videos/TheRealJelly.mp4" type="video/mp4">
+                        <source src="covers/TheRealJelly.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="grid-title">The Real Jelly</div>
@@ -962,7 +968,7 @@
             <a class="grid-item" href="project5.html">
                 <div class="grid-media">
                     <video autoplay muted loop playsinline>
-                        <source src="videos/FM.mp4" type="video/mp4">
+                        <source src="covers/FM.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="grid-title">Flanelle Magazine</div>
@@ -972,7 +978,7 @@
             <a class="grid-item" href="project1.html">
                 <div class="grid-media">
                     <video autoplay muted loop playsinline>
-                        <source src="videos/Sevenwonders.mp4" type="video/mp4">
+                        <source src="covers/Sevenwonders.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="grid-title">Seven Wonders Collective: Sterling Silver</div>
@@ -982,7 +988,7 @@
             <a class="grid-item" href="">
                 <div class="grid-media">
                     <video autoplay muted loop playsinline>
-                        <source src="videos/PatBo_vid1.mp4" type="video/mp4">
+                        <source src="covers/PatBo_vid1.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="grid-title">PatBo – Femme Frames</div>
@@ -992,7 +998,7 @@
             <a class="grid-item" href="">
                 <div class="grid-media">
                     <video autoplay muted loop playsinline>
-                        <source src="videos/HelloKitty.mp4" type="video/mp4">
+                        <source src="covers/HelloKitty.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="grid-title">Hello Kitty & Friends * Bokksu</div>
@@ -1002,7 +1008,7 @@
             <a class="grid-item" href="">
                 <div class="grid-media">
                     <video autoplay muted loop playsinline>
-                        <source src="videos/Melissa-LazyOaf.mp4" type="video/mp4">
+                        <source src="covers/Melissa-LazyOaf.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="grid-title">Melissa * Lazy Oaf</div>
@@ -1012,7 +1018,7 @@
             <a class="grid-item" href="">
                 <div class="grid-media">
                     <video autoplay muted loop playsinline>
-                        <source src="videos/CS-Melissa.mp4" type="video/mp4">
+                        <source src="covers/CS-Melissa.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="grid-title">Collina Strada * Melissa</div>
@@ -1022,7 +1028,7 @@
             <a class="grid-item" href="">
                 <div class="grid-media">
                     <video autoplay muted loop playsinline>
-                        <source src="videos/Melissa_MiniDream.mp4" type="video/mp4">
+                        <source src="covers/Melissa_MiniDream.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="grid-title">Melissa Mini Dream Room</div>
