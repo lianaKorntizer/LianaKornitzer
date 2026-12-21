@@ -578,6 +578,11 @@
         body>.marquee {
             background: #c8c1bc;
         }
+
+        /* Services marquee above the footer scrolls to the right */
+        body > .marquee .marquee-track {
+            animation-direction: reverse;
+        }
         /* Footer: three equal-width side columns, so the logo sits exactly in the centre
            even though the e-mail address is wider than "Instagram" */
         footer {
@@ -1101,6 +1106,14 @@
                 cursor.style.opacity = '1';
             });
         })();
+    </script>
+    <script>
+        // Pause each project video while hovered; resume on leave (same as the index)
+        document.querySelectorAll('.grid-media video').forEach(function (video) {
+            var media = video.closest('.grid-media');
+            media.addEventListener('mouseenter', function () { video.pause(); });
+            media.addEventListener('mouseleave', function () { video.play().catch(function () {}); });
+        });
     </script>
     <script>
         // Small-screen menu: the hamburger opens/closes the panel; a link, Escape or widening the screen closes it
