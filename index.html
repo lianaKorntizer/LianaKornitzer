@@ -118,10 +118,12 @@
            leaving a thin strip of the page background showing below it */
         .landingvid .video {
             height: calc(100vh - 20px);
+            /* Tablets: measure the screen without the part hidden by the browser's toolbar */
+            height: calc(100svh - 20px);
         }
 
-        /* Small screens: shrink the landing video to show the whole frame instead of cropping it to fill the screen */
-        @media (max-width: 768px) {
+        /* Phones and upright tablets: shrink the landing video to show the whole frame instead of cropping it to fill the screen */
+        @media (max-width: 768px), (max-width: 1100px) and (orientation: portrait) {
             .landingvid .video {
                 height: auto;
             }
@@ -455,6 +457,24 @@
             }
         }
 
+        /* Tablets (iPad upright and sideways): keep video and text side by side, but scale the
+           gap and title with the screen so the text always fits its column.
+           Both reach the desktop values (120px, 33px) at the top of this range. */
+        @media (min-width: 769px) and (max-width: 1366px) {
+            .project {
+                gap: clamp(32px, calc(32px + (100vw - 820px) * 0.16), 120px);
+            }
+
+            .project .project-info {
+                flex: 1 1 0;
+                min-width: 0;
+            }
+
+            .project-info {
+                font-size: clamp(18px, 2.4vw, 33px);
+            }
+        }
+
         /* Cursor: a 25px #ea33f7 square everywhere on the page, links and videos included */
         .custom-cursor {
             position: fixed;
@@ -632,7 +652,7 @@
             opacity: 1;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 768px), (max-width: 1100px) and (orientation: portrait) {
             /* The first video sets the frame height; the others fill that same frame */
             .landingvid .landing-slide + .landing-slide {
                 position: absolute;
