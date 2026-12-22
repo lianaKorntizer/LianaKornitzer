@@ -393,7 +393,7 @@
             }
         }
 
-        /* Cursor: a 16px #d1baf7 square everywhere on the page, links and videos included */
+        /* Cursor: a 25px #ea33f7 square everywhere on the page, links and videos included */
         .custom-cursor {
             position: fixed;
             top: 0;
@@ -402,7 +402,7 @@
             /* Adjust size as needed */
             height: 25px;
             /*border: 2px solid #7f7f7f; /* black outline */
-            background-color: #d1baf7;
+            background-color: #ea33f7;
             border-radius: 0%;
             /* Make it a square */
             pointer-events: none;
@@ -742,7 +742,10 @@
         </div>
 
          <div class="content2">
-            <img src="The Real Jelly/TRJ.gif" width="100%" height="auto">
+            <!-- Was TRJ.gif; landscape, so it keeps its own 3:2 shape instead of the portrait crop -->
+            <video autoplay muted loop playsinline style="aspect-ratio: 3 / 2;">
+                <source src="The Real Jelly/TRJ.mp4" type="video/mp4">
+            </video>
         </div>
 
         <div class="content2">
