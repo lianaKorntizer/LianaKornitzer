@@ -103,7 +103,7 @@
             color: #000000;
             /*color: #fff;*/
             background-color: #000;
-            background-color:#ffffff;
+            background-color: #ffffff;
             margin: 0;
             padding: 0;
         }
@@ -149,7 +149,7 @@
         }
 
         .bio {
-            font-size: 15px;
+            font-size: 16px;
             font-family: "ABC Areal Semi Mono", sans-serif;
             font-family: "ABC Areal", sans-serif;
             font-weight: 400;
@@ -164,7 +164,7 @@
             max-width: 250px;
             margin-left: auto;
             align-self: flex-start;
-            
+
         }
 
         .clients,
@@ -174,9 +174,11 @@
             margin: 0;
             padding: 0;
         }
-         ul {
+
+        ul {
             text-transform: uppercase;
         }
+
         li {
             font-family: "ABC Areal Semi Mono", sans-serif;
             font-weight: 400;
@@ -221,6 +223,7 @@
         ul {
             font-size: 23px;
         }
+
         /* === Bio | Clients | Contact side by side === */
         .info-row {
             width: 100%;
@@ -347,6 +350,7 @@
                 width: 100%;
             }
         }
+
         /* The page is short, so stretch it to the full screen height and push the footer to the bottom */
         body {
             min-height: 100vh;
@@ -429,8 +433,10 @@
             opacity: 0;
             /* Start as hidden */
         }
+
         /* With a mouse: hide the normal arrow everywhere so only the square shows */
         @media (hover: hover) and (pointer: fine) {
+
             html,
             body,
             a,
@@ -446,6 +452,7 @@
                 display: none;
             }
         }
+
         /* Over a link: the square spins */
         @keyframes cursor-spin {
             from {
@@ -467,6 +474,7 @@
                 animation: none;
             }
         }
+
         /* === Text carousel above the nav: one line of text sliding left, on a loop === */
         .marquee {
             height: var(--marquee-h);
@@ -515,24 +523,26 @@
                 animation: none;
             }
         }
+
         /* Hovering over a marquee pauses it; it carries on when the mouse leaves */
         .marquee:hover .marquee-track {
             animation-play-state: paused;
         }
+
         /* Marquee sits right on top of the footer, and the pair is pushed to the bottom of the page together */
-        body > .marquee {
+        body>.marquee {
             margin-top: auto;
         }
 
         /* Services marquee above the footer scrolls to the right */
-        body > .marquee .marquee-track {
+        body>.marquee .marquee-track {
             animation-direction: reverse;
         }
 
-        body > .marquee + footer {
+        body>.marquee+footer {
             margin-top: 0;
         }
-        
+
         /* Footer: three equal-width side columns, so the logo sits exactly in the centre
            even though the e-mail address is wider than "Instagram" */
         footer {
@@ -554,6 +564,7 @@
             min-width: 0;
             overflow-wrap: anywhere;
         }
+
         /* === Responsive nav (same as the index) ===
            The logo shrinks with the screen width. Under 768px the nav links fold into
            a hamburger on the right; the logo stays on the left. */
@@ -571,7 +582,7 @@
         }
 
         @media (max-width: 768px) {
-            nav > ul {
+            nav>ul {
                 display: none;
             }
 
@@ -660,6 +671,7 @@
                 overflow: hidden;
             }
         }
+
         /* === Responsive footer ===
            The LK logo shrinks with the screen. On phones the logo sits centred on its own
            row, with the e-mail on the left and Instagram on the right underneath it. */
@@ -702,6 +714,24 @@
                 overflow-wrap: normal;
             }
         }
+
+        span {
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            text-transform: uppercase;
+        }
+        .link {
+            color: inherit;
+            text-decoration: underline;
+        }
+        .link:hover {
+            /*color: #ea33f7;*/
+            font-style: italic;
+        }
+        a:hover {
+            font-style: italic;
+        }
     </style>
 </head>
 
@@ -718,7 +748,8 @@
             </ul>
 
             <!-- Small screens: hamburger button (turns into an X when open) -->
-            <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+                aria-controls="mobile-menu">
                 <span></span><span></span><span></span>
             </button>
 
@@ -741,13 +772,15 @@
         <div class="info-row">
             <!-- Image on the left -->
             <div class="bio-col">
-                <a href="https://www.wonderlandmagazine.com/2025/06/05/liana-land/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaf5xMJ-1iJay_KlnzRolPJcseQ6fYgpcTkhSopY20DdcTLXE5UuxkbV0RP8zg_aem_LoDhOZrtcrKx5XjRfG84Fw"><img src="LK_BioPic.gif" width="500" height="auto" alt="Liana Kornitzer"></a> 
+                <a
+                    href="https://www.wonderlandmagazine.com/2025/06/05/liana-land/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaf5xMJ-1iJay_KlnzRolPJcseQ6fYgpcTkhSopY20DdcTLXE5UuxkbV0RP8zg_aem_LoDhOZrtcrKx5XjRfG84Fw"><img
+                        src="LK_BioPic.gif" width="500" height="auto" alt="Liana Kornitzer"></a>
             </div>
 
             <!-- Bio next to the image; clients and contact below the bio -->
             <div class="text-col">
                 <div class="bio">
-                    Liana Kornitzer is a NYC-based creative stylist and set designer whose work explores the intersection of
+                    <!--Liana Kornitzer is a NYC-based creative stylist and set designer whose work explores the intersection of
                     fashion,
                     visual storytelling, and artistic expression. With an eye for distinctive aesthetics, she brings
                     together
@@ -756,6 +789,27 @@
                     Her practice spans creative direction, styling, and visual curation, reflecting a playful yet
                     intentional
                     approach to bringing ideas and environments to life. She also runs Liana Land, a vintage clothing brand.
+                -->
+                    Liana Kornitzer is a Brooklyn-based set designer, creative and vintage clothing archivist working
+                    across fashion, editorial imagery, and experiential installations. Her multidisciplinary practice
+                    draws on fashion history, materiality, and the relationship between objects and space.
+                    <br><br>
+                    Alongside her set design practice, Kornitzer curates an independent vintage archive, with an
+                    emphasis on rare garments, historical construction, and the preservation of fashion history. Her
+                    approach brings together contemporary visual storytelling and an appreciation for the past.
+                    <br><br>
+                    She is the founder of Lianaland, a vintage curation platform featuring internationally sourced
+                    clothing spanning the Edwardian era through Y2K. Her career in set design began with an installation
+                    for Melissa x Lazy Oaf in New York City. seven wonders collective +1
+                    <br><br>
+                    Her creative philosophy embraces individuality, nostalgia, experimentation and collaboration, with
+                    an emphasis on authenticity over trends.
+                    <br><br>
+                    <span>Press and features:</span>
+                    <br>
+                    Wonderland Magazine —<a class="link" href="https://www.wonderlandmagazine.com/2025/06/05/liana-land/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaf5xMJ-1iJay_KlnzRolPJcseQ6fYgpcTkhSopY20DdcTLXE5UuxkbV0RP8zg_aem_LoDhOZrtcrKx5XjRfG84Fw"> A Guide to Thrifting, With Lianaland</a>
+                    <br>
+                    Seven Wonders Collective —<a class="link" href="https://sevenwonderscollective.com/pages/liana-land?utm_source=chatgpt.com"> Liana Land</a>
                 </div>
 
                 <!-- Clients on the left, contact on the right -->
@@ -790,19 +844,21 @@
                                 <br><br>
                                 <ul>
                                     <li><a href="mailto:lnkornitzer@gmail.com" target="_blank">e-mail</a></li>
-                                    <li><a href="https://www.instagram.com/lifeofbananas/" target="_blank">Instagram</a></li>
+                                    <li><a href="https://www.instagram.com/lifeofbananas/" target="_blank">Instagram</a>
+                                    </li>
                                 </ul>
                             </li>
                         </div>
 
                         <div class="inquiries">
-                        For inquiries, please reach out to <a href="mailto:lnkornitzer@gmail.com" target="_blank">lnkornitzer[at]gmail.com</a>
+                            For inquiries, please reach out to <a href="mailto:lnkornitzer@gmail.com"
+                                target="_blank">lnkornitzer[at]gmail.com</a>
                         </div>
                     </div>
                 </div>
             </div>
 
-           <!---- <div class="clients">
+            <!---- <div class="clients">
                 <li>Recognitions:
                     <br><br>
                     <ul>
@@ -828,13 +884,16 @@
     <!-- Text carousel above the footer: edit the text in both spans (they must match) -->
     <div class="marquee" aria-label="Production Design, Set Design, Prop Styling">
         <div class="marquee-track" aria-hidden="true">
-            <span>Production Design, Set Design, Prop Styling, Production Design, Set Design, Prop Styling, Production Design, Set Design, Prop Styling,</span>
-            <span>Production Design, Set Design, Prop Styling, Production Design, Set Design, Prop Styling, Production Design, Set Design, Prop Styling,</span>
+            <span>Production Design, Set Design, Prop Styling, Production Design, Set Design, Prop Styling, Production
+                Design, Set Design, Prop Styling,</span>
+            <span>Production Design, Set Design, Prop Styling, Production Design, Set Design, Prop Styling, Production
+                Design, Set Design, Prop Styling,</span>
         </div>
     </div>
 
     <footer>
-        <div class="footer-link"><a href="mailto:lnkornitzer@gmail.com" target="_blank">lnkornitzer[at]gmail.com</a></div>
+        <div class="footer-link"><a href="mailto:lnkornitzer@gmail.com" target="_blank">lnkornitzer[at]gmail.com</a>
+        </div>
         <div class="logo">
             <a href="index.html">LK</a>
         </div>
