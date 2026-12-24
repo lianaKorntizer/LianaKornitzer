@@ -518,10 +518,10 @@
             min-width: 0;
             overflow-wrap: anywhere;
         }
-        /* Project title: 76px on wide screens, scaling down on narrow ones so long words
-           (e.g. "COLLECTIVE:") don't push the page wider than a phone screen */
+       
         body > .project-info {
             font-size: clamp(26px, 8vw, 76px);
+            font-size: clamp( 26px, 8vw, 38px);
             overflow-wrap: break-word;
         }
 
@@ -631,8 +631,7 @@
                 overflow: hidden;
             }
         }
-        /* === Responsive footer ===
-           The LK logo shrinks with the screen. On phones the logo sits centred on its own
+        /* LK logo shrinks with the screen. On phones the logo sits centred on its own
            row, with the e-mail on the left and Instagram on the right underneath it. */
         footer .logo a {
             font-size: clamp(64px, 12vw, 96px);
@@ -674,7 +673,6 @@
             }
         }
 
-        /* Nav and footer links turn italic on hover (same as the info page) */
         nav li a:hover,
         footer .footer-link a:hover {
             font-style: italic;
@@ -709,10 +707,10 @@
     </nav>
 
     <div class="landingvid">
-        <div class="video">
-            <video autoplay muted loop playsinline>
-                <source src="Covers/ayrastarr_Vid.mp4" type="video/mp4">
-            </video>
+        <img src="Covers/AyraStarr_Cover.png" width="100%" height="auto">
+                    <!-- <video autoplay muted loop playsinline>
+                        <source src="Covers/ayrastarr_Vid.mp4" type="video/mp4">
+                    </video> -->
         </div>
     </div>
 
