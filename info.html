@@ -28,7 +28,6 @@
             --marquee-h: 52px;
         }
 
-        /* Header = text carousel + nav, sticking to the top as one piece (same as the index) */
         .site-header {
             position: -webkit-sticky;
             position: sticky;
@@ -45,8 +44,8 @@
             box-sizing: border-box;
             font-size: 13px;
             font-size: 15px;
-            /* White background so the nav stays readable over the page while scrolling (same as the index) */
             background: #ffffff;
+            background-color: #F2F0EF;
         }
 
         nav .logo a {
@@ -58,7 +57,6 @@
             /*font-size: 46px;*/
         }
 
-        /* Dark text: this page is white, with no video behind the nav */
         nav a {
             color: #000000;
             text-decoration: none;
@@ -70,7 +68,6 @@
             list-style: none;
             margin: 0;
             padding: 0;
-            /* Override the page's 23px list size */
             font-size: 15px;
             font-family: "ABC Areal Semi Mono", sans-serif;
             font-weight: 400;
@@ -95,16 +92,14 @@
 
 
         body {
-            /*font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;*/
             font-family: "ABC Areal", sans-serif;
             font-weight: 400;
             font-style: normal;
             font-size: 16px;
             /*line-height: 1.5;*/
             color: #000000;
-            /*color: #fff;*/
-            background-color: #000;
-            background-color: #ffffff;
+            background-color: #c9c9c9;
+            background-color: #F2F0EF;
             margin: 0;
             padding: 0;
         }
@@ -157,7 +152,6 @@
             font-style: normal;
             line-height: 1.5;
             width: 75%;
-            /*text-align: justify;*/
         }
 
         .clients {
@@ -225,7 +219,7 @@
             font-size: 23px;
         }
 
-        /* === Bio | Clients | Contact side by side === */
+        /* Bio | Clients | Contact side by side */
         .info-row {
             width: 100%;
             display: flex;
@@ -252,7 +246,6 @@
             width: 100%;
             height: auto;
             margin: 0;
-            /* Same rounded corners as the project images */
             border-radius: 7px;
         }
 
@@ -359,7 +352,7 @@
             flex-direction: column;
         }
 
-        /* === Footer (same as index): e-mail, logo and Instagram side by side === */
+        
         footer {
             margin-top: auto;
             display: flex;
@@ -377,11 +370,6 @@
         }
 
         footer .logo a {
-            font-family: "manufacturing-consent", sans-serif;
-            font-weight: 400;
-            font-style: normal;
-
-            /* Same logo font as the index */
             font-family: "owners-wide", sans-serif;
             font-weight: 700;
             font-style: normal;
@@ -413,18 +401,17 @@
             }
         }
 
-        /* Cursor: a 25px #ea33f7 square everywhere on the page, links and videos included */
         .custom-cursor {
             position: fixed;
             top: 0;
             left: 0;
-            width: 25px;
-            /* Adjust size as needed */
-            height: 25px;
+            /* Adjust size as needed: a little taller than wide, like the ♦ character */
+            width: 26px;
+            height: 32px;
             /*border: 2px solid #7f7f7f; /* black outline */
             background-color: #ea33f7;
-            border-radius: 0%;
-            /* Make it a square */
+            /* Cut the box into a ♦ shape */
+            clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
             pointer-events: none;
             /* Ensure it doesn't block clicks */
             z-index: 10000;
@@ -469,14 +456,14 @@
             animation: cursor-spin 1.2s linear infinite;
         }
 
-        /* People who turn off motion get a still square */
+        /* People who turn off motion get a still diamond */
         @media (prefers-reduced-motion: reduce) {
             .custom-cursor.is-on-link {
                 animation: none;
             }
         }
 
-        /* === Text carousel above the nav: one line of text sliding left, on a loop === */
+        /* Text carousel above the nav: one line of text sliding left, on a loop */
         .marquee {
             height: var(--marquee-h);
             overflow: hidden;
@@ -544,8 +531,7 @@
             margin-top: 0;
         }
 
-        /* Footer: three equal-width side columns, so the logo sits exactly in the centre
-           even though the e-mail address is wider than "Instagram" */
+        /* Footer: three equal-width side columns, so the logo sits exactly in the centre */
         footer {
             display: grid;
             grid-template-columns: 1fr auto 1fr;
@@ -560,14 +546,12 @@
             text-align: right;
         }
 
-        /* Let the long e-mail address wrap instead of pushing the footer wider on phones */
         footer .footer-link {
             min-width: 0;
             overflow-wrap: anywhere;
         }
 
-        /* === Responsive nav (same as the index) ===
-           The logo shrinks with the screen width. Under 768px the nav links fold into
+        /* The logo shrinks with the screen width. Under 768px the nav links fold into
            a hamburger on the right; the logo stays on the left. */
         .logo a {
             white-space: nowrap;
@@ -623,7 +607,6 @@
                 transform: translateY(-8px) rotate(-45deg);
             }
 
-            /* Black panel filling the screen below the nav, links in white with thin dividers */
             .mobile-menu {
                 display: block;
                 position: absolute;
@@ -643,7 +626,6 @@
             }
 
             .mobile-menu ul {
-                /* Stack the links (the desktop nav list is a row) */
                 display: block;
                 list-style: none;
                 margin: 0;
@@ -673,9 +655,6 @@
             }
         }
 
-        /* === Responsive footer ===
-           The LK logo shrinks with the screen. On phones the logo sits centred on its own
-           row, with the e-mail on the left and Instagram on the right underneath it. */
         footer .logo a {
             font-size: clamp(64px, 12vw, 96px);
         }
@@ -734,8 +713,8 @@
             font-style: italic;
         }
 
-        /* === Clients: the names scroll upward in a loop, the heading stays put ===
-           The script at the bottom adds .is-scrolling, sets the window's height (9 names)
+        /* Clients: scroll upward in a loop
+           .is-scrolling, sets the window's height (9 names)
            and sets the speed. */
         .clients-window.is-scrolling {
             overflow: hidden;
@@ -806,16 +785,6 @@
             <!-- Bio next to the image; clients and contact below the bio -->
             <div class="text-col">
                 <div class="bio">
-                    <!--Liana Kornitzer is a NYC-based creative stylist and set designer whose work explores the intersection of
-                    fashion,
-                    visual storytelling, and artistic expression. With an eye for distinctive aesthetics, she brings
-                    together
-                    vintage influences, thoughtful styling, and imaginative set design to create visually engaging
-                    experiences.
-                    Her practice spans creative direction, styling, and visual curation, reflecting a playful yet
-                    intentional
-                    approach to bringing ideas and environments to life. She also runs Liana Land, a vintage clothing brand.
-                -->
                     Liana Kornitzer is a Brooklyn-based set designer, creative and vintage clothing archivist working
                     across fashion, editorial imagery, and experiential installations. Her multidisciplinary practice
                     draws on fashion history, materiality, and the relationship between objects and space.
@@ -889,26 +858,7 @@
                 </div>
             </div>
 
-            <!---- <div class="clients">
-                <li>Recognitions:
-                    <br><br>
-                    <ul>
-                        <li>
-                            <a
-                                href="https://www.wonderlandmagazine.com/2025/06/05/liana-land/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAac5x0Iy0COKdP0B_kgvzxD4jzxruxfLbdFVqtjky9hN_26cmh1vRvXF_XA4tw_aem_We19ymV3eP7Ai1QS9aariw">A
-                                Guide to Thriftting,<br> with Liana Land</a>
-                        </li>
-                    </ul>
-                </li>
-            </div>-->
-
         </div>
-
-
-        <!-- <img src="LK_BioPic.gif" width="500" height="auto" alt="Liana Kornitzer"> -->
-
-
-
 
     </div>
 

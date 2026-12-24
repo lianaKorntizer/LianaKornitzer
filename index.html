@@ -496,19 +496,18 @@
             }
         }
 
-        /* Cursor: a 25px #ea33f7 square everywhere on the page, links and videos included */
+        /* Cursor: a #ea33f7 diamond (♦, like the ones in the client marquee) everywhere on the page, links and videos included */
         .custom-cursor {
             position: fixed;
             top: 0;
             left: 0;
-            width: 25px;
-            /* Adjust size as needed */
-            height: 25px;
+            /* Adjust size as needed: a little taller than wide, like the ♦ character */
+            width: 26px;
+            height: 32px;
             /*border: 2px solid #7f7f7f; /* black outline */
-            background-color: #d1baf7;
             background-color: #ea33f7;
-            border-radius: 0%;
-            /* Make it a square */
+            /* Cut the box into a ♦ shape */
+            clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
             pointer-events: none;
             /* Ensure it doesn't block clicks */
             z-index: 10000;
@@ -842,6 +841,24 @@
         footer .footer-link a:hover {
             font-style: italic;
         }
+
+        .more-work{
+            padding-top: 100px;
+            padding-bottom: 20px;
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            text-transform: uppercase;
+            font-size: 23px;
+            width: 100%;
+            text-align: center;
+        }
+        .more-work a{
+            color: inherit;
+            text-decoration: none;
+        }
+        .more-work:hover {
+            font-style: italic;
+        }
     </style>
 </head>
 
@@ -997,6 +1014,8 @@
                     <div class="subtext">Special curation of sterling silver</div>
                 </div>
             </div>
+
+            <div class="more-work"><a href="work.html">*** View all Work ***</a></div>
 
 
         </div>
