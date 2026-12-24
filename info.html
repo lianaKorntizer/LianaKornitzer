@@ -733,6 +733,31 @@
         a:hover {
             font-style: italic;
         }
+
+        /* === Clients: the names scroll upward in a loop, the heading stays put ===
+           The script at the bottom adds .is-scrolling, sets the window's height (9 names)
+           and sets the speed. */
+        .clients-window.is-scrolling {
+            overflow: hidden;
+        }
+
+        .is-scrolling .clients-track {
+            animation: clients-scroll 6s linear infinite;
+        }
+
+        .clients-window:hover .clients-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes clients-scroll {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-50%);
+            }
+        }
     </style>
 </head>
 
@@ -818,7 +843,10 @@
                     <div class="clients">
                         <li>Clients:
                             <br><br>
-                            <ul>
+                            <!-- Scrolls upward in a loop; edit the names here only, the script below makes the repeat copy -->
+                            <div class="clients-window">
+                                <div class="clients-track">
+                                <ul>
                                 <li>Timberland</li>
                                 <li>Wonderland.</li>
                                 <li>PatBo</li>
@@ -835,6 +863,8 @@
                                 <li>Collina Strada</li>
 
                             </ul>
+                                </div>
+                            </div>
                         </li>
                     </div>
 
@@ -954,6 +984,33 @@
             window.matchMedia('(max-width: 768px)').addEventListener('change', function (e) {
                 if (!e.matches) setOpen(false);
             });
+        })();
+    </script>
+    <script>
+        // Clients list: loop the names upward
+        (function () {
+            var VISIBLE_NAMES = 9;
+            var SPEED = 58; // pixels per second (higher = faster)
+            // People who turn off motion keep the full, still list
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            var box = document.querySelector('.clients-window');
+            var track = box.querySelector('.clients-track');
+            var list = track.querySelector('ul');
+
+            // Second copy, so the loop has no gap (hidden from screen readers)
+            var copy = list.cloneNode(true);
+            copy.setAttribute('aria-hidden', 'true');
+            track.appendChild(copy);
+            box.classList.add('is-scrolling');
+
+            function setSize() {
+                box.style.height = list.querySelector('li').offsetHeight * VISIBLE_NAMES + 'px';
+                track.style.animationDuration = list.offsetHeight / SPEED + 's';
+            }
+            setSize();
+            // Measure again once the fonts are in, since they change the sizes
+            if (document.fonts) document.fonts.ready.then(setSize);
         })();
     </script>
 </body>
