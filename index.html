@@ -655,6 +655,8 @@
         /* Services marquee above the footer scrolls to the right */
         body > .marquee .marquee-track {
             animation-direction: reverse;
+            /* Four copies of the text fill wide screens (27"); twice the time keeps the same speed */
+            animation-duration: 60s;
         }
         /* Footer: three equal-width side columns, so the logo sits exactly in the centre
            even though the e-mail address is wider than "Instagram" */
@@ -1050,6 +1052,10 @@
     <!-- Text carousel above the footer: edit the text in both spans (they must match) -->
     <div class="marquee" aria-label="Production Design, Set Design, Prop Styling">
         <div class="marquee-track" aria-hidden="true">
+            <span>Production Design, Set Design, Prop Styling, Production Design, Set Design, Prop Styling, Production
+                Design, Set Design, Prop Styling,</span>
+            <span>Production Design, Set Design, Prop Styling, Production Design, Set Design, Prop Styling, Production
+                Design, Set Design, Prop Styling,</span>
             <span>Production Design, Set Design, Prop Styling, Production Design, Set Design, Prop Styling, Production
                 Design, Set Design, Prop Styling,</span>
             <span>Production Design, Set Design, Prop Styling, Production Design, Set Design, Prop Styling, Production

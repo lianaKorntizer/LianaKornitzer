@@ -313,6 +313,41 @@
             }
         }
 
+        /* 27" Studio Display (2560px wide): bio takes half the space beside the image,
+           clients and contact sit side by side in the other half */
+        @media (min-width: 2200px) {
+            .text-col {
+                flex-direction: row;
+                align-items: flex-start;
+                gap: 80px;
+            }
+
+            .bio {
+                flex: 0 0 50%;
+                width: 50%;
+            }
+
+            .lists-row {
+                flex: 1 1 0;
+                min-width: 0;
+            }
+
+            .info-row .clients,
+            .contact-col {
+                flex: 1 1 0;
+            }
+
+            /* The text is shorter here, so the photo goes back to its own full height */
+            .bio-col {
+                align-self: flex-start;
+            }
+
+            .bio-col img {
+                position: static;
+                height: auto;
+            }
+        }
+
         /* Tablets: image on top, bio below it, then clients and contact side by side */
         @media (max-width: 1100px) {
             .info-row {
@@ -546,6 +581,8 @@
         /* Services marquee above the footer scrolls to the right */
         body>.marquee .marquee-track {
             animation-direction: reverse;
+            /* Four copies of the text fill wide screens (27"); twice the time keeps the same speed */
+            animation-duration: 60s;
         }
 
         body>.marquee+footer {
@@ -892,6 +929,10 @@
     <!-- Text carousel above the footer: edit the text in both spans (they must match) -->
     <div class="marquee" aria-label="Production Design, Set Design, Prop Styling">
         <div class="marquee-track" aria-hidden="true">
+            <span>Production Design, Set Design, Prop Styling, Production Design, Set Design, Prop Styling, Production
+                Design, Set Design, Prop Styling,</span>
+            <span>Production Design, Set Design, Prop Styling, Production Design, Set Design, Prop Styling, Production
+                Design, Set Design, Prop Styling,</span>
             <span>Production Design, Set Design, Prop Styling, Production Design, Set Design, Prop Styling, Production
                 Design, Set Design, Prop Styling,</span>
             <span>Production Design, Set Design, Prop Styling, Production Design, Set Design, Prop Styling, Production
