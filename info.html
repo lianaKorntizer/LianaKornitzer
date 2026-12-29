@@ -292,6 +292,27 @@
             text-decoration: none;
         }
 
+        /* Mac displays: bigger image that ends level with the bottom of the clients list.
+           It takes its height from the text column; the widths are set so the photo is barely cropped. */
+        @media (min-width: 1280px) {
+            .bio-col {
+                flex: 0 0 552px;
+                align-self: stretch;
+                position: relative;
+            }
+
+            .bio-col img {
+                position: absolute;
+                inset: 0;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .bio {
+                width: min(100%, 555px);
+            }
+        }
+
         /* Tablets: image on top, bio below it, then clients and contact side by side */
         @media (max-width: 1100px) {
             .info-row {
