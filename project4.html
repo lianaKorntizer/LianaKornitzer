@@ -89,7 +89,8 @@
         }
 
         /* Phones and upright tablets: shrink the landing video instead of cropping it to fill the screen (same as the index) */
-        @media (max-width: 768px), (max-width: 1100px) and (orientation: portrait) {
+        @media (max-width: 768px),
+        (max-width: 1100px) and (orientation: portrait) {
             .landingvid .video {
                 height: auto;
             }
@@ -267,20 +268,41 @@
         .subtext {
             font-size: 15px;
             font-size: 13px;
-            font-size: 15px;
+            font-size: 16px;
             line-height: 1.5;
             font-family: "ABC Areal", sans-serif;
             font-weight: 400;
             font-style: normal;
+            text-transform: none;
+            color: #ea33f7;
+        }
+        .subtext-year {
+            font-size: 16px;
+            line-height: 1.5;
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            text-transform: none;
+            color: #8a8a8a;
         }
 
         /* Project info on the left, credits on the right */
         .project-text {
-            width: 100%;
+            /* Right half of the page */
+            width: 50%;
+            margin-left: auto;
             display: flex;
             align-items: flex-start;
-            justify-content: space-between;
+            justify-content: flex-start;
             gap: 80px;
+            /* Lift it onto the same line as the subtext above (24px line + 12px gap) */
+            margin-top: -36px;
+            line-height: 24px;
+            font-size: 16px;
+            text-transform: none;
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            font-style: normal;
         }
 
         .project-text .project-info {
@@ -288,6 +310,7 @@
         }
 
         .credits {
+            width: 100%;
             flex: 1 1 40%;
             display: flex;
             flex-direction: column;
@@ -295,12 +318,16 @@
 
         }
 
-        /* Role on the left in a fixed-width column, name after it, so names line up */
+        /* Role in the left half, name starting at the centre of the page (in line with the description) */
         .credit-row {
             display: flex;
-            gap: 24px;
-            gap: 150px;
+            gap: 0;
             font-size: 13px;
+        }
+
+        /* Credits use the subtext style too: keep them white, only the subtitle is pink */
+        .credits .subtext {
+            color: #fff;
         }
 
         .credits-title {
@@ -312,13 +339,23 @@
         }
 
         .credit-role {
-            flex: 0 0 120px;
+            flex: 0 0 50%;
+        }
+
+        /* Larger than phones: keep each role on one line */
+        @media (min-width: 769px) {
+            .credit-role {
+                white-space: nowrap;
+            }
         }
 
         @media (max-width: 768px) {
             .project-text {
                 flex-direction: column;
                 gap: 40px;
+                /* Phones: full width, under the subtext instead of beside it */
+                width: 100%;
+                margin-top: 0;
             }
 
             .credits {
@@ -417,8 +454,10 @@
             opacity: 0;
             /* Start as hidden */
         }
+
         /* With a mouse: hide the normal arrow everywhere so only the square shows */
         @media (hover: hover) and (pointer: fine) {
+
             html,
             body,
             a,
@@ -434,6 +473,7 @@
                 display: none;
             }
         }
+
         /* Over a link: the square spins */
         @keyframes cursor-spin {
             from {
@@ -472,7 +512,7 @@
         }
 
         /* Project info between the nav and the landing video, lined up with the nav's sides */
-        body > .project-info {
+        body>.project-info {
             box-sizing: border-box;
             text-transform: uppercase;
             /* Owners Wide Medium, 76px (same size as project1) */
@@ -485,7 +525,7 @@
         }
 
         @media (max-width: 768px) {
-            body > .project-info {
+            body>.project-info {
                 padding: 16px 20px;
             }
 
@@ -495,6 +535,7 @@
                 margin-right: 20px;
             }
         }
+
         /* Footer: three equal-width side columns, so the logo sits exactly in the centre
            even though the e-mail address is wider than "Instagram" */
         footer {
@@ -516,11 +557,12 @@
             min-width: 0;
             overflow-wrap: anywhere;
         }
+
         /* Project title: 76px on wide screens, scaling down on narrow ones so long words
            (e.g. "COLLECTIVE:") don't push the page wider than a phone screen */
-        body > .project-info {
+        body>.project-info {
             font-size: clamp(26px, 8vw, 76px);
-            font-size: clamp( 26px, 8vw, 38px);
+            font-size: clamp(26px, 8vw, 38px);
             overflow-wrap: break-word;
         }
 
@@ -541,7 +583,7 @@
         }
 
         @media (max-width: 768px) {
-            nav > ul {
+            nav>ul {
                 display: none;
             }
 
@@ -630,6 +672,7 @@
                 overflow: hidden;
             }
         }
+
         /* === Responsive footer ===
            The LK logo shrinks with the screen. On phones the logo sits centred on its own
            row, with the e-mail on the left and Instagram on the right underneath it. */
@@ -693,7 +736,8 @@
         </ul>
 
         <!-- Small screens: hamburger button (turns into an X when open) -->
-        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+            aria-controls="mobile-menu">
             <span></span><span></span><span></span>
         </button>
 
@@ -720,86 +764,88 @@
         <div>The Real Jelly</div>
         <div class="linebar2"></div>
         <!--<div class="subtext">Prop styling for The Real Jelly 2022 Campaign</div>-->
+        <div class="subtext-year">2024 &nbsp;&nbsp;<span class="subtext">Prop Styling</span> </div>
+        <div class="project-text">
+            Prop styling for The Real Jelly 2022 Campaign.
+        </div>
     </div>
 
     <div class="main_content">
-        <div class="project-text">
-            <div class="credits">
-                <div class="subtext credits-title">CREDITS</div>
-                <div class="linebar"></div>
-                <div class="subtext credit-row"><span class="credit-role">SET DESIGN:</span><span>Liana Kornitzer</span>
-                </div>
-                <div class="linebar"></div>
-                
-                <div class="subtext credit-row"><span class="credit-role">PHOTOGRAPHY:</span><span>Danny Kasirye</span>
-                </div>
-                <div class="linebar"></div>
-               
+        <!--<div class="subtext credits-title">CREDITS</div>-->
+        <div class="credits">
+            <div class="linebar"></div>
+            <div class="subtext credit-row"><span class="credit-role">PROP STYLING:</span><span>Liana Kornitzer</span>
             </div>
+            <div class="linebar"></div>
+
+            <div class="subtext credit-row"><span class="credit-role">PHOTOGRAPHY:</span><span>Danny Kasirye</span>
+            </div>
+            <div class="linebar"></div>
         </div>
 
-        <div class="content">
+    <div class="content">
 
-            <img src="The Real Jelly/The Real Jelly_Shoot/TRJ11.jpg" width="100%" height="auto">
-            <img src="The Real Jelly/The Real Jelly_Shoot 2/TRJ12.jpg" width="100%" height="auto">
-            <img src="The Real Jelly/The Real Jelly_Shoot 2/TRJ13.jpg" width="100%" height="auto">
-            <!-- <video autoplay muted loop playsinline>
+        <img src="The Real Jelly/The Real Jelly_Shoot/TRJ11.jpg" width="100%" height="auto">
+        <img src="The Real Jelly/The Real Jelly_Shoot 2/TRJ12.jpg" width="100%" height="auto">
+        <img src="The Real Jelly/The Real Jelly_Shoot 2/TRJ13.jpg" width="100%" height="auto">
+        <!-- <video autoplay muted loop playsinline>
                 <source src="videos/Wonderland Autumn 2024/ayrastarr_Vid.mp4" type="video/mp4">
             </video> -->
-        </div>
+    </div>
 
-        <div class="content2">
-            <img src="The Real Jelly/The Real Jelly_Shoot/TRJ3.jpg" width="100%" height="auto">
-        </div>
+    <div class="content2">
+        <img src="The Real Jelly/The Real Jelly_Shoot/TRJ3.jpg" width="100%" height="auto">
+    </div>
 
-        <div class="content2">
-            <img src="The Real Jelly/The Real Jelly_Shoot 2/TRJ20.jpg" width="100%" height="auto">
-            <img src="The Real Jelly/The Real Jelly_Shoot 2/TRJ21.jpg" width="100%" height="auto">
-        </div>
+    <div class="content2">
+        <img src="The Real Jelly/The Real Jelly_Shoot 2/TRJ20.jpg" width="100%" height="auto">
+        <img src="The Real Jelly/The Real Jelly_Shoot 2/TRJ21.jpg" width="100%" height="auto">
+    </div>
 
-         <div class="content2">
-            <!-- Was TRJ.gif; landscape, so it keeps its own 3:2 shape instead of the portrait crop -->
-            <video autoplay muted loop playsinline style="aspect-ratio: 3 / 2;">
-                <source src="The Real Jelly/TRJ.mp4" type="video/mp4">
-            </video>
-        </div>
+    <div class="content2">
+        <!-- Was TRJ.gif; landscape, so it keeps its own 3:2 shape instead of the portrait crop -->
+        <video autoplay muted loop playsinline style="aspect-ratio: 3 / 2;">
+            <source src="The Real Jelly/TRJ.mp4" type="video/mp4">
+        </video>
+    </div>
 
-        <div class="content2">
-            <img src="The Real Jelly/The Real Jelly_Shoot 2/TRJ16.jpg" width="100%" height="auto">
-            <img src="The Real Jelly/The Real Jelly_Shoot 2/TRJ15.jpg" width="100%" height="auto">
-            <img src="The Real Jelly/The Real Jelly_Shoot 2/TRJ17.jpg" width="100%" height="auto">
-        </div>
+    <div class="content2">
+        <img src="The Real Jelly/The Real Jelly_Shoot 2/TRJ16.jpg" width="100%" height="auto">
+        <img src="The Real Jelly/The Real Jelly_Shoot 2/TRJ15.jpg" width="100%" height="auto">
+        <img src="The Real Jelly/The Real Jelly_Shoot 2/TRJ17.jpg" width="100%" height="auto">
+    </div>
 
-        <div class="content2">
-            <img src="The Real Jelly/The Real Jelly_Shoot/TRJ5.jpg" width="100%" height="auto">
-        </div>
+    <div class="content2">
+        <img src="The Real Jelly/The Real Jelly_Shoot/TRJ5.jpg" width="100%" height="auto">
+    </div>
 
-        <div class="content2">
-            <video autoplay muted loop playsinline>
-                <source src="The Real Jelly/The Real Jelly installation/TRJ26.mp4" type="video/mp4">
-            </video>
-            <img src="The Real Jelly/The Real Jelly installation/TRJ23.jpg" width="100%" height="auto">
-            <video autoplay muted loop playsinline>
-                <source src="The Real Jelly/The Real Jelly installation/TRJ22.mp4" type="video/mp4">
-            </video>
-            <img src="The Real Jelly/The Real Jelly installation/TRJ24.jpg" width="100%" height="auto">
-            
-        </div>
+    <div class="content2">
+        <video autoplay muted loop playsinline>
+            <source src="The Real Jelly/The Real Jelly installation/TRJ26.mp4" type="video/mp4">
+        </video>
+        <img src="The Real Jelly/The Real Jelly installation/TRJ23.jpg" width="100%" height="auto">
+        <video autoplay muted loop playsinline>
+            <source src="The Real Jelly/The Real Jelly installation/TRJ22.mp4" type="video/mp4">
+        </video>
+        <img src="The Real Jelly/The Real Jelly installation/TRJ24.jpg" width="100%" height="auto">
 
-        <div class="content2">
-            <img src="The Real Jelly/TRJ2.gif" width="100%" height="auto">
-        </div>
+    </div>
 
-        <div class="content2">
-            <img src="The Real Jelly/Paris/TRJ28.jpg" width="100%" height="auto">
-            <video autoplay muted loop playsinline>
-                <source src="The Real Jelly/Paris/TRJ29.mp4" type="video/mp4">
-            </video>
-        </div>
+    <div class="content2">
+        <img src="The Real Jelly/TRJ2.gif" width="100%" height="auto">
+    </div>
+
+    <div class="content2">
+        <img src="The Real Jelly/Paris/TRJ28.jpg" width="100%" height="auto">
+        <video autoplay muted loop playsinline>
+            <source src="The Real Jelly/Paris/TRJ29.mp4" type="video/mp4">
+        </video>
+    </div>
 
     </div>
     <footer>
-        <div class="footer-link"><a href="mailto:lnkornitzer@gmail.com" target="_blank">lnkornitzer[at]gmail.com</a></div>
+        <div class="footer-link"><a href="mailto:lnkornitzer@gmail.com" target="_blank">lnkornitzer[at]gmail.com</a>
+        </div>
         <div class="logo">
             <a href="index.html">LK</a>
         </div>

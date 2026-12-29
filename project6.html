@@ -274,17 +274,36 @@
             font-family: "ABC Areal", sans-serif;
             font-weight: 400;
             font-style: normal;
+            text-transform: none;
+            color: #ea33f7;
+        }
+        .subtext-year {
+            font-size: 16px;
+            line-height: 1.5;
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            text-transform: none;
+            color: #8a8a8a;
         }
 
         /* Project info on the left, credits on the right */
         .project-text {
-            width: 100%;
+            /* Right half of the page */
+            width: 50%;
+            margin-left: auto;
             display: flex;
             align-items: flex-start;
-            justify-content: space-between;
+            justify-content: flex-start;
             gap: 80px;
-            margin-top: -50px;
-            font-size:  18px;
+            /* Lift it onto the same line as the subtext above (24px line + 12px gap) */
+            margin-top: -36px;
+            line-height: 24px;
+            font-size: 16px;
+            text-transform: none;
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            font-style: normal;
         }
 
         .project-text .project-info {
@@ -323,6 +342,9 @@
             .project-text {
                 flex-direction: column;
                 gap: 40px;
+                /* Phones: full width, under the subtext instead of beside it */
+                width: 100%;
+                margin-top: 0;
             }
 
             .credits {
@@ -731,29 +753,14 @@
     <div class="project-info">
         <div>Simon Miller * Melissa</div>
         <div class="linebar2"></div>
-        <div class="subtext">Installation Design</div>
+        <div class="subtext-year">2020 &nbsp;&nbsp;<span class="subtext">Installation Design</span></div>
+
+        <div class="project-text">
+            Simon Miller installation designed for Melissa collaboration.
+        </div>
     </div>
 
     <div class="main_content">
-        <div class="project-text">
-            Simon Miller installation designed for Melissa collaboration.
-        <!--
-            <div class="credits">
-                <div class="subtext credits-title">CREDITS</div>
-                <div class="linebar"></div>
-                <div class="subtext credit-row"><span class="credit-role">PROP STYLING:</span><span>Liana
-                        Kornitzer</span>
-                </div>
-                <div class="linebar"></div>
-
-                <div class="subtext credit-row"><span class="credit-role">PHOTOGRAPHY:</span><span>Unknown</span>
-                </div>
-                <div class="linebar"></div>
-
-            </div>
-        -->
-        </div>
-
         <div class="content">
 
             <img src="Simon Miller installation/SM5.jpg" width="100%" height="auto">

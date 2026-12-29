@@ -265,20 +265,41 @@
         .subtext {
             font-size: 15px;
             font-size: 13px;
-            font-size: 15px;
+            font-size: 16px;
             line-height: 1.5;
             font-family: "ABC Areal", sans-serif;
             font-weight: 400;
             font-style: normal;
+            text-transform: none;
+            color: #ea33f7;
+        }
+        .subtext-year {
+            font-size: 16px;
+            line-height: 1.5;
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            text-transform: none;
+            color: #8a8a8a;
         }
 
         /* Project info on the left, credits on the right */
         .project-text {
-            width: 100%;
+            /* Right half of the page */
+            width: 50%;
+            margin-left: auto;
             display: flex;
             align-items: flex-start;
-            justify-content: space-between;
+            justify-content: flex-start;
             gap: 80px;
+            /* Lift it onto the same line as the subtext above (24px line + 12px gap) */
+            margin-top: -36px;
+            line-height: 24px;
+            font-size: 16px;
+            text-transform: none;
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            font-style: normal;
         }
 
         .project-text .project-info {
@@ -286,19 +307,24 @@
         }
 
         .credits {
+            width: 100%;
             flex: 1 1 40%;
             display: flex;
             flex-direction: column;
             gap: 12px;
-            
+
         }
 
-        /* Role on the left in a fixed-width column, name after it, so names line up */
+        /* Role in the left half, name starting at the centre of the page (in line with the description) */
         .credit-row {
             display: flex;
-            gap: 24px;
-            gap: 150px;
+            gap: 0;
             font-size: 13px;
+        }
+
+        /* Credits use the subtext style too: keep them white, only the subtitle is pink */
+        .credits .subtext {
+            color: #fff;
         }
 
         .credits-title {
@@ -310,13 +336,23 @@
         }
 
         .credit-role {
-            flex: 0 0 120px;
+            flex: 0 0 50%;
+        }
+
+        /* Larger than phones: keep each role on one line */
+        @media (min-width: 769px) {
+            .credit-role {
+                white-space: nowrap;
+            }
         }
 
         @media (max-width: 768px) {
             .project-text {
                 flex-direction: column;
                 gap: 40px;
+                /* Phones: full width, under the subtext instead of beside it */
+                width: 100%;
+                margin-top: 0;
             }
 
             .credits {
@@ -652,15 +688,16 @@
     <div class="project-info">
         <div>Seven Wonders Collective: Sterling Silver</div>
         <div class="linebar2"></div>
-        <!--<div class="subtext">A special curation of sterling silver by Liana Land, available at Seven Wonders Collective’s Williamsburg, Brooklyn, location.</div>-->
+        <div class="subtext-year">2026 &nbsp;&nbsp;<span class="subtext">Production Design & Prop Styling</span> </div>
+        <div class="project-text">
+        A special curation of sterling silver by Liana Land, available at Seven Wonders Collective’s Williamsburg, Brooklyn, location.
+        </div>
     </div>
 
     <div class="main_content">
-        <div class="project-text">
-            
 
-            <div class="credits">
-                <div class="subtext credits-title">CREDITS</div>
+           <div class="credits">
+                <!--<div class="subtext credits-title">CREDITS</div>--->
                 <div class="linebar"></div>
                 <div class="subtext credit-row"><span class="credit-role">PRODUCTION DESIGN:</span><span>Liana Kornitzer</span></div>
                 <div class="linebar"></div>
@@ -669,9 +706,6 @@
                 <div class="subtext credit-row"><span class="credit-role">EDITOR:</span><span>Rob La Terra</span></div>
                 <div class="linebar"></div>
             </div>
-
-
-        </div>
     </div>
     <footer>
         <div class="footer-link"><a href="mailto:lnkornitzer@gmail.com" target="_blank">lnkornitzer[at]gmail.com</a></div>

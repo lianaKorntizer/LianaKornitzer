@@ -274,17 +274,36 @@
             font-family: "ABC Areal", sans-serif;
             font-weight: 400;
             font-style: normal;
+            text-transform: none;
+            color: #ea33f7;
+        }
+        .subtext-year {
+            font-size: 16px;
+            line-height: 1.5;
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            text-transform: none;
+            color: #8a8a8a;
         }
 
         /* Project info on the left, credits on the right */
         .project-text {
-            width: 100%;
+            /* Right half of the page */
+            width: 50%;
+            margin-left: auto;
             display: flex;
             align-items: flex-start;
-            justify-content: space-between;
+            justify-content: flex-start;
             gap: 80px;
-            margin-top: -50px;
-            font-size: 18px;
+            /* Lift it onto the same line as the subtext above (24px line + 12px gap) */
+            margin-top: -36px;
+            line-height: 24px;
+            font-size: 16px;
+            text-transform: none;
+            font-family: "ABC Areal", sans-serif;
+            font-weight: 400;
+            font-style: normal;
         }
 
         .project-text .project-info {
@@ -323,6 +342,9 @@
             .project-text {
                 flex-direction: column;
                 gap: 40px;
+                /* Phones: full width, under the subtext instead of beside it */
+                width: 100%;
+                margin-top: 0;
             }
 
             .credits {
@@ -774,14 +796,14 @@
     <div class="project-info">
         <div>PatBo – Femme Frames</div>
         <div class="linebar2"></div>
-        <div class="subtext">Event Production Design</div>
+        <div class="subtext-year">2020 &nbsp;&nbsp;<span class="subtext">Event Production Design</span></div>
+
+        <div class="project-text">
+        Set design for the Femme Frames fashion show. The goal was to create an ethereal and exclusive experience for attendees.
+        </div>
     </div>
 
     <div class="main_content">
-        <div class="project-text">
-            Set design for fashion show.
-        </div>
-
         <div class="content">
             <img src="patbo Femme Frames/Patbo_1.jpg" width="100%" height="auto">
             <img src="patbo Femme Frames/Patbo_3.jpg" width="100%" height="auto">
