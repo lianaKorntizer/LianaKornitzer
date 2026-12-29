@@ -186,7 +186,7 @@
             gap: 24px;
             padding: 40px;
             box-sizing: border-box;
-            border-top: 1px solid #fff;
+            border-top: 0.25px solid #333;
         }
 
         footer a {
@@ -290,10 +290,8 @@
             /* Right half of the page */
             width: 50%;
             margin-left: auto;
-            display: flex;
-            align-items: flex-start;
-            justify-content: flex-start;
-            gap: 80px;
+            /* Block, not flex, so links stay in line with the paragraph */
+            display: block;
             /* Lift it onto the same line as the subtext above (24px line + 12px gap) */
             margin-top: -36px;
             line-height: 24px;
@@ -712,6 +710,18 @@
         nav li a:hover,
         footer .footer-link a:hover {
             font-style: italic;
+            color: #ea33f7;
+        }
+        .link {
+            text-decoration: none;
+            color: #ea33f7;
+        }
+
+        /* Pink bar under the landing video (same as the index) */
+        .linebar3 {
+            width: 100%;
+            height: 0;
+            border-top: 10px solid #ea33f7;
         }
     </style>
 </head>
@@ -743,20 +753,22 @@
     </nav>
 
     <div class="landingvid">
-        <img src="Covers/AyraStarr_Cover.png" width="100%" height="auto">
+        <img src="Covers/AyraStarr_Cover.png" width="100%" height="auto" style="display: block;">
                     <!-- <video autoplay muted loop playsinline>
                         <source src="Covers/ayrastarr_Vid.mp4" type="video/mp4">
                     </video> -->
-        </div>
+        <div class="linebar3"></div>
     </div>
 
     <!-- Project info: below the landing video -->
     <div class="project-info">
         <div>Ayra Starr – Wonderland 2024</div>
         <div class="linebar2"></div>
-        <div class="subtext-year">2022 &nbsp;&nbsp;<span class="subtext">Set Design</span> </div>
+        <div class="subtext-year">2024 &nbsp;&nbsp;<span class="subtext">Set Design</span> </div>
         <div class="project-text">
         Set design for Wonderland's Autumn 24 issue featuring Ayra Starr. Ayra Starr and Wonderland used my apartment as the primary location for the issue's photoshoot.
+        More can be read on <a class="link"
+                href="https://www.wonderlandmagazine.com/2024/09/23/ayra-starr/">wonderlandmagazine.com</a>.
         </div>
     </div>
 
@@ -773,7 +785,7 @@
                 </div>
                 <div class="linebar"></div>
                 
-                <div class="subtext credit-row"><span class="credit-role">LOCATION SCOUT:</span><span>Another Chance</span>
+                <div class="subtext credit-row"><span class="credit-role">LOCATION SCOUT:</span><span>Chancey Bridges</span>
                 </div>
                 <div class="linebar"></div>
                 <div class="subtext credit-row"><span class="credit-role">LOCATION MANAGER:</span><span>Tarah Stroh</span>
